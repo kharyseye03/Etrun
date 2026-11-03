@@ -76,16 +76,25 @@ class MyGymsState {
 }
 
 class MyGymsNotifier extends Notifier<MyGymsState> {
-  // Compte de démo (connexion) : membre abonné chez FitClub.
+  // Compte de démo (connexion) : deux enseignes, abonné chez FitClub.
   @override
   MyGymsState build() => const MyGymsState(
-    joinedIds: ['fitclub'],
+    joinedIds: ['fitclub', 'pulse-studio'],
     subscribedIds: {'fitclub'},
     selectedId: 'fitclub',
   );
 
   /// Nouveau compte : aucune enseigne, aucun abonnement.
   void reset() => state = const MyGymsState();
+
+  /// Ouvre une enseigne déjà rejointe.
+  void select(String gymId) {
+    state = MyGymsState(
+      joinedIds: state.joinedIds,
+      subscribedIds: state.subscribedIds,
+      selectedId: gymId,
+    );
+  }
 
   /// Rejoint une enseigne et l'ouvre aussitôt.
   void join(String gymId) {
@@ -100,6 +109,15 @@ class MyGymsNotifier extends Notifier<MyGymsState> {
 final myGymsProvider = NotifierProvider<MyGymsNotifier, MyGymsState>(
   MyGymsNotifier.new,
 );
+
+/// Enseignes rejointes, dans l'ordre où le membre les a rejointes.
+final joinedGymsProvider = Provider<List<Gym>>((ref) {
+  final directory = ref.watch(gymDirectoryProvider);
+  return [
+    for (final id in ref.watch(myGymsProvider).joinedIds)
+      directory.firstWhere((g) => g.id == id),
+  ];
+});
 
 final selectedGymProvider = Provider<Gym?>((ref) {
   final id = ref.watch(myGymsProvider).selectedId;

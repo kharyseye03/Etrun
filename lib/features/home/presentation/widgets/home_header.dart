@@ -4,10 +4,18 @@ import '../../../../core/constants/constants.dart';
 import '../../../../shared/widgets/widgets.dart';
 
 class HomeHeader extends StatelessWidget {
-  const HomeHeader({super.key, required this.firstName, required this.gymName});
+  const HomeHeader({
+    super.key,
+    required this.firstName,
+    required this.gymName,
+    required this.onGymTap,
+  });
 
   final String firstName;
   final String gymName;
+
+  /// Ouvre le sélecteur d'enseigne.
+  final VoidCallback onGymTap;
 
   String get _greeting {
     final hour = DateTime.now().hour;
@@ -28,7 +36,7 @@ class HomeHeader extends StatelessWidget {
               const SizedBox(height: AppDimens.xs),
               // Sélecteur d'enseigne : changer de salle depuis l'accueil.
               Pressable(
-                onTap: () {},
+                onTap: onGymTap,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [

@@ -14,10 +14,20 @@ import '../widgets/join_gym_sheet.dart';
 
 /// Annuaire des enseignes : recherche par nom ou ville, puis Rejoindre.
 class FindGymScreen extends ConsumerStatefulWidget {
-  const FindGymScreen({super.key, this.onboarding = false});
+  const FindGymScreen({
+    super.key,
+    this.onboarding = false,
+    this.mandatory = false,
+  });
 
-  /// Deuxième étape de l'inscription : pas de retour, indicateur d'étape.
+  /// Deuxième étape de l'inscription : indicateur d'étape.
   final bool onboarding;
+
+  /// Le membre n'a aucune enseigne : pas de retour possible, seulement
+  /// rejoindre ou se déconnecter. Toujours vrai pendant l'inscription.
+  final bool mandatory;
+
+  bool get _locked => onboarding || mandatory;
 
   @override
   ConsumerState<FindGymScreen> createState() => _FindGymScreenState();
@@ -70,15 +80,17 @@ class _FindGymScreenState extends ConsumerState<FindGymScreen> {
                   Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          if (widget.onboarding)
+                          if (widget.onboarding) ...[
                             const StepIndicator(
                               current: 2,
                               total: 2,
                               label: 'Ta salle',
-                            )
-                          else
+                            ),
+                            const SizedBox(height: AppDimens.xl),
+                          ] else if (!widget._locked) ...[
                             const EtBackButton(),
-                          const SizedBox(height: AppDimens.xl),
+                            const SizedBox(height: AppDimens.xl),
+                          ],
                           Text(
                             'Trouver ma salle',
                             style: AppTextStyles.headline,
@@ -183,7 +195,7 @@ class _FindGymScreenState extends ConsumerState<FindGymScreen> {
                     ],
                   // Sans enseigne, pas d'accès à l'app : on explique
                   // pourquoi et on laisse une sortie.
-                  if (widget.onboarding)
+                  if (widget._locked)
                     _NotListedFooter(
                       onLogout: () => context.go(RoutePaths.welcome),
                     ).animate().fadeIn(delay: 500.ms, duration: 400.ms),

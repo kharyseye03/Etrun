@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/constants.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../gyms/presentation/providers/gyms_providers.dart';
+import '../../../gyms/presentation/widgets/gym_switcher_sheet.dart';
 import '../providers/home_providers.dart';
 import '../widgets/access_card_cta.dart';
 import '../widgets/home_header.dart';
@@ -29,6 +30,7 @@ class HomeScreen extends ConsumerWidget {
             membership?.gymName ??
             ref.watch(selectedGymProvider)?.name ??
             'Ma salle',
+        onGymTap: () => showGymSwitcherSheet(context),
       ),
       const SizedBox(height: AppDimens.xl),
       membership == null
