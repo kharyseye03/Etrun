@@ -35,7 +35,10 @@ class StatusBadge extends StatelessWidget {
             decoration: BoxDecoration(color: fg, shape: BoxShape.circle),
           ),
           const SizedBox(width: AppDimens.xs + 2),
-          Text(label.toUpperCase(), style: AppTextStyles.badge.copyWith(color: fg)),
+          Text(
+            label.toUpperCase(),
+            style: AppTextStyles.badge.copyWith(color: fg),
+          ),
         ],
       ),
     );

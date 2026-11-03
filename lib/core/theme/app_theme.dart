@@ -58,7 +58,10 @@ abstract final class AppTheme {
         border: outline,
         enabledBorder: outline,
         focusedBorder: outline.copyWith(
-          borderSide: const BorderSide(color: AppColors.primaryText, width: 1.5),
+          borderSide: const BorderSide(
+            color: AppColors.primaryText,
+            width: 1.5,
+          ),
         ),
         errorBorder: outline.copyWith(
           borderSide: const BorderSide(color: AppColors.error),

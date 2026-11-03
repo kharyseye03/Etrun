@@ -13,61 +13,83 @@ class WelcomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Sur la photo, les mots ne sont plus qu'une texture : contour fin,
+    // presque transparent, pour ne pas se battre avec l'image.
     final outlined = AppTextStyles.headline.copyWith(
       fontSize: 84,
       height: 1,
       letterSpacing: -3,
       foreground: Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2
-        ..color = AppColors.border,
+        ..strokeWidth = 1
+        ..color = AppColors.textPrimary.withValues(alpha: 0.14),
     );
-    final filled = AppTextStyles.headline.copyWith(
-      fontSize: 84,
-      height: 1,
-      letterSpacing: -3,
-      color: AppColors.surface,
-    );
+    final screenHeight = MediaQuery.sizeOf(context).height;
 
     return Scaffold(
       body: Stack(
         children: [
-          // Halo vert discret en haut de l'écran.
-          Positioned(
-            top: -160,
-            left: -80,
-            right: -80,
-            child: Container(
-              height: 420,
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  colors: [
-                    AppColors.primary.withValues(alpha: 0.16),
-                    AppColors.primary.withValues(alpha: 0),
-                  ],
-                ),
-              ),
-            )
-                .animate(onPlay: (c) => c.repeat(reverse: true))
-                .scaleXY(begin: 0.9, end: 1.1, duration: 4.seconds, curve: Curves.easeInOut),
+          // Photo de fond, avec un lent zoom continu.
+          Positioned.fill(
+            child:
+                Image.asset(
+                      'assets/images/welcome_bg.png',
+                      fit: BoxFit.cover,
+                      alignment: Alignment.topCenter,
+                      frameBuilder: (_, child, frame, wasSync) => wasSync
+                          ? child
+                          : AnimatedOpacity(
+                              opacity: frame == null ? 0 : 1,
+                              duration: const Duration(milliseconds: 900),
+                              child: child,
+                            ),
+                    )
+                    .animate(onPlay: (c) => c.repeat(reverse: true))
+                    .scaleXY(
+                      begin: 1,
+                      end: 1.08,
+                      duration: 18.seconds,
+                      curve: Curves.easeInOut,
+                      alignment: Alignment.topCenter,
+                    ),
           ),
 
-          // Mots géants qui défilent.
+          // Voile : assombrit le haut pour le logo, fond la photo dans le
+          // noir en bas pour que le texte reste parfaitement lisible.
+          const Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0x99060606),
+                    Color(0x00060606),
+                    Color(0x00060606),
+                    Color(0xE6060606),
+                    AppColors.background,
+                  ],
+                  stops: [0, 0.18, 0.42, 0.62, 0.74],
+                ),
+              ),
+            ),
+          ),
+
+          // Mots géants qui défilent, dans la zone où la photo s'éteint.
           Positioned(
-            top: 110,
+            top: screenHeight * 0.40,
             left: 0,
             right: 0,
             child: Column(
               children: [
                 KineticMarquee(text: 'FORCE  CARDIO  HIIT  ', style: outlined),
-                KineticMarquee(text: 'YOGA  BOXE  MOBILITÉ  ', style: filled, reverse: true),
                 KineticMarquee(
-                  text: 'CROSS  PILATES  SPIN  ',
+                  text: 'YOGA  BOXE  MOBILITÉ  ',
                   style: outlined,
-                  duration: const Duration(seconds: 24),
+                  reverse: true,
                 ),
               ],
-            ).animate().fadeIn(duration: 1200.ms),
+            ).animate().fadeIn(delay: 400.ms, duration: 1200.ms),
           ),
 
           SafeArea(
@@ -79,22 +101,33 @@ class WelcomeScreen extends StatelessWidget {
                   const _Wordmark(),
                   const Spacer(),
                   Text.rich(
-                    TextSpan(
-                      children: [
-                        const TextSpan(text: 'Ta salle.\n'),
                         TextSpan(
-                          text: 'Dans ta poche.',
-                          style: TextStyle(color: AppColors.primaryText),
+                          children: [
+                            const TextSpan(text: 'Ta salle.\n'),
+                            TextSpan(
+                              text: 'Dans ta poche.',
+                              style: TextStyle(color: AppColors.primaryText),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    style: AppTextStyles.headline.copyWith(fontSize: 44, letterSpacing: -1.8),
-                  ).animate().fadeIn(delay: 300.ms, duration: 600.ms).slideY(begin: 0.2),
+                        style: AppTextStyles.headline.copyWith(
+                          fontSize: 44,
+                          letterSpacing: -1.8,
+                        ),
+                      )
+                      .animate()
+                      .fadeIn(delay: 300.ms, duration: 600.ms)
+                      .slideY(begin: 0.2),
                   const SizedBox(height: AppDimens.md),
                   Text(
-                    'Entre avec ton QR, réserve tes cours et suis chaque séance.',
-                    style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
-                  ).animate().fadeIn(delay: 450.ms, duration: 600.ms).slideY(begin: 0.2),
+                        'Entre avec ton QR, réserve tes cours et suis chaque séance.',
+                        style: AppTextStyles.body.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                      )
+                      .animate()
+                      .fadeIn(delay: 450.ms, duration: 600.ms)
+                      .slideY(begin: 0.2),
                   const SizedBox(height: AppDimens.xxl),
                   EtButton(
                     label: 'Créer un compte',
@@ -130,10 +163,17 @@ class _Wordmark extends StatelessWidget {
             color: AppColors.primary,
             borderRadius: BorderRadius.circular(8),
           ),
-          child: const Icon(Icons.bolt_rounded, color: AppColors.onPrimary, size: 20),
+          child: const Icon(
+            Icons.bolt_rounded,
+            color: AppColors.onPrimary,
+            size: 20,
+          ),
         ),
         const SizedBox(width: AppDimens.sm),
-        Text('ETRUN', style: AppTextStyles.cardTitle.copyWith(letterSpacing: 2)),
+        Text(
+          'ETRUN',
+          style: AppTextStyles.cardTitle.copyWith(letterSpacing: 2),
+        ),
       ],
     ).animate().fadeIn(duration: 500.ms).slideX(begin: -0.2);
   }

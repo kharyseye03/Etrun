@@ -14,10 +14,13 @@ abstract final class AppDimens {
   // ── Rayons ─────────────────────────────────────────────
   /// Petits boutons, filtres, champs de texte.
   static const double radiusSm = 8;
+
   /// Cartes de cours, exercices.
   static const double radiusMd = 14;
+
   /// Pass QR, bottom sheets.
   static const double radiusLg = 24;
+
   /// Pilule complète.
   static const double radiusPill = 999;
 

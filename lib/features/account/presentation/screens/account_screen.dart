@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../../shared/layout/coming_soon_screen.dart';
 
 class AccountScreen extends StatelessWidget {

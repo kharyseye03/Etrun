@@ -41,12 +41,21 @@ class EtButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (background, foreground, borderColor) = switch (variant) {
-      EtButtonVariant.primary =>
-        (AppColors.primary, AppColors.onPrimary, Colors.transparent),
-      EtButtonVariant.secondary =>
-        (AppColors.surface, AppColors.textPrimary, AppColors.border),
-      EtButtonVariant.ghost =>
-        (Colors.transparent, AppColors.textSecondary, Colors.transparent),
+      EtButtonVariant.primary => (
+        AppColors.primary,
+        AppColors.onPrimary,
+        Colors.transparent,
+      ),
+      EtButtonVariant.secondary => (
+        AppColors.surface,
+        AppColors.textPrimary,
+        AppColors.border,
+      ),
+      EtButtonVariant.ghost => (
+        Colors.transparent,
+        AppColors.textSecondary,
+        Colors.transparent,
+      ),
     };
 
     return Pressable(
@@ -71,7 +80,10 @@ class EtButton extends StatelessWidget {
                 Icon(icon, size: 20, color: foreground),
                 const SizedBox(width: AppDimens.sm),
               ],
-              Text(label, style: AppTextStyles.button.copyWith(color: foreground)),
+              Text(
+                label,
+                style: AppTextStyles.button.copyWith(color: foreground),
+              ),
             ],
           ),
         ),

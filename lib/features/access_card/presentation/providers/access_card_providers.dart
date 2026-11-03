@@ -25,5 +25,6 @@ class AccessPassNotifier extends Notifier<AccessPass> {
   void refresh() => state = _issue();
 }
 
-final accessPassProvider =
-    NotifierProvider<AccessPassNotifier, AccessPass>(AccessPassNotifier.new);
+final accessPassProvider = NotifierProvider<AccessPassNotifier, AccessPass>(
+  AccessPassNotifier.new,
+);

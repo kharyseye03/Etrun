@@ -33,7 +33,11 @@ class ComingSoonScreen extends StatelessWidget {
             children: [
               Text(title, style: AppTextStyles.headline),
               Expanded(
-                child: EmptyState(icon: icon, title: 'Bientôt ici', message: message),
+                child: EmptyState(
+                  icon: icon,
+                  title: 'Bientôt ici',
+                  message: message,
+                ),
               ),
             ],
           ),

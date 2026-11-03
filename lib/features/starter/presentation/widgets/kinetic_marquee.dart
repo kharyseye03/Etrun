@@ -21,8 +21,10 @@ class KineticMarquee extends StatefulWidget {
 
 class _KineticMarqueeState extends State<KineticMarquee>
     with SingleTickerProviderStateMixin {
-  late final _controller = AnimationController(vsync: this, duration: widget.duration)
-    ..repeat();
+  late final _controller = AnimationController(
+    vsync: this,
+    duration: widget.duration,
+  )..repeat();
 
   @override
   void dispose() {
@@ -46,18 +48,28 @@ class _KineticMarqueeState extends State<KineticMarquee>
         child: AnimatedBuilder(
           animation: _controller,
           builder: (_, child) {
-            final t = widget.reverse ? 1 - _controller.value : _controller.value;
+            final t = widget.reverse
+                ? 1 - _controller.value
+                : _controller.value;
             return OverflowBox(
               maxWidth: double.infinity,
               alignment: Alignment.centerLeft,
-              child: Transform.translate(offset: Offset(-t * width, 0), child: child),
+              child: Transform.translate(
+                offset: Offset(-t * width, 0),
+                child: child,
+              ),
             );
           },
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               for (var i = 0; i < 3; i++)
-                Text(widget.text, style: widget.style, maxLines: 1, softWrap: false),
+                Text(
+                  widget.text,
+                  style: widget.style,
+                  maxLines: 1,
+                  softWrap: false,
+                ),
             ],
           ),
         ),

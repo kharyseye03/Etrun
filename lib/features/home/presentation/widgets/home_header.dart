@@ -40,14 +40,21 @@ class HomeHeader extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: AppDimens.xs),
-                    const Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.textSecondary),
+                    const Icon(
+                      Icons.keyboard_arrow_down_rounded,
+                      color: AppColors.textSecondary,
+                    ),
                   ],
                 ),
               ),
             ],
           ),
         ),
-        _RoundIcon(icon: Icons.notifications_none_rounded, dot: true, onTap: () {}),
+        _RoundIcon(
+          icon: Icons.notifications_none_rounded,
+          dot: true,
+          onTap: () {},
+        ),
       ],
     );
   }

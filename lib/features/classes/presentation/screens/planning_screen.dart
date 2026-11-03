@@ -10,7 +10,8 @@ class PlanningScreen extends StatelessWidget {
     return const ComingSoonScreen(
       title: 'Planning',
       icon: Icons.calendar_month_rounded,
-      message: 'Les cours de ta salle, jour par jour, avec réservation en un geste.',
+      message:
+          'Les cours de ta salle, jour par jour, avec réservation en un geste.',
     );
   }
 }

@@ -20,10 +20,26 @@ class MembershipCard extends StatelessWidget {
     final ratio = membership.totalDays == 0 ? 0.0 : left / membership.totalDays;
 
     final (label, status, ringColor) = switch (membership.status) {
-      MembershipStatus.active => ('Actif', BadgeStatus.success, AppColors.primaryText),
-      MembershipStatus.expiringSoon => ('Bientôt expiré', BadgeStatus.warning, AppColors.warning),
-      MembershipStatus.expired => ('Expiré', BadgeStatus.error, AppColors.error),
-      MembershipStatus.suspended => ('Suspendu', BadgeStatus.error, AppColors.error),
+      MembershipStatus.active => (
+        'Actif',
+        BadgeStatus.success,
+        AppColors.primaryText,
+      ),
+      MembershipStatus.expiringSoon => (
+        'Bientôt expiré',
+        BadgeStatus.warning,
+        AppColors.warning,
+      ),
+      MembershipStatus.expired => (
+        'Expiré',
+        BadgeStatus.error,
+        AppColors.error,
+      ),
+      MembershipStatus.suspended => (
+        'Suspendu',
+        BadgeStatus.error,
+        AppColors.error,
+      ),
     };
 
     return EtCard(
@@ -39,9 +55,15 @@ class MembershipCard extends StatelessWidget {
               children: [
                 AnimatedCounter(
                   value: left,
-                  style: AppTextStyles.data.copyWith(fontSize: 22, fontWeight: FontWeight.w700),
+                  style: AppTextStyles.data.copyWith(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-                Text('jours', style: AppTextStyles.caption.copyWith(fontSize: 11)),
+                Text(
+                  'jours',
+                  style: AppTextStyles.caption.copyWith(fontSize: 11),
+                ),
               ],
             ),
           ),

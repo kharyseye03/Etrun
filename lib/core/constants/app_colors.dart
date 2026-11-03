@@ -13,24 +13,32 @@ abstract final class AppColors {
   // ── Marque ─────────────────────────────────────────────
   /// Accent principal — boutons prioritaires, Pass QR, succès sportif.
   static const Color primary = Color(0xFFC6FF3D);
+
   /// Texte et icônes posés sur [primary].
   static const Color onPrimary = Color(0xFF060606);
+
   /// L'accent en texte, icône ou trait sur fond sombre.
   static const Color primaryText = Color(0xFFC6FF3D);
+
   /// Orange Sprint — effort, calories, compte à rebours, annulation.
   static const Color secondary = Color(0xFFFF6B00);
 
   // ── Surfaces (du plus sombre au plus clair) ────────────
   /// Fond d'écran absolu, noir OLED.
   static const Color background = Color(0xFF060606);
+
   /// Conteneurs secondaires, arrière-plan des listes.
   static const Color surfaceSunken = Color(0xFF0C0E11);
+
   /// Cartes de cours, fiches de séance, blocs de contenu.
   static const Color surface = Color(0xFF15181C);
+
   /// Bottom sheets et dialogues.
   static const Color surfaceRaised = Color(0xFF1E232A);
+
   /// Filet de 1 pt autour des cartes.
   static const Color border = Color(0xFF262B31);
+
   /// Séparateur supérieur des tiroirs et modales.
   static const Color borderRaised = Color(0xFF34383D);
 

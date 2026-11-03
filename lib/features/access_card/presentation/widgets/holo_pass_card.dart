@@ -61,9 +61,10 @@ class _HoloPassCardState extends State<HoloPassCard>
 
   void _onPanEnd(_) {
     HapticFeedback.selectionClick();
-    _back = Tween(begin: _tilt, end: Offset.zero)
-        .chain(CurveTween(curve: Curves.elasticOut))
-        .animate(_release);
+    _back = Tween(
+      begin: _tilt,
+      end: Offset.zero,
+    ).chain(CurveTween(curve: Curves.elasticOut)).animate(_release);
     _release.forward(from: 0);
   }
 
@@ -131,7 +132,9 @@ class _HoloPassCardState extends State<HoloPassCard>
                     Positioned.fill(
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(AppDimens.radiusLg + 4),
+                          borderRadius: BorderRadius.circular(
+                            AppDimens.radiusLg + 4,
+                          ),
                           border: Border.all(color: AppColors.borderRaised),
                         ),
                       ),
@@ -143,7 +146,11 @@ class _HoloPassCardState extends State<HoloPassCard>
                         children: [
                           Row(
                             children: [
-                              const Icon(Icons.bolt_rounded, color: AppColors.primaryText, size: 22),
+                              const Icon(
+                                Icons.bolt_rounded,
+                                color: AppColors.primaryText,
+                                size: 22,
+                              ),
                               const SizedBox(width: AppDimens.xs),
                               Text(
                                 pass.gymName.toUpperCase(),
@@ -155,7 +162,9 @@ class _HoloPassCardState extends State<HoloPassCard>
                               const Spacer(),
                               Text(
                                 'MEMBRE',
-                                style: AppTextStyles.badge.copyWith(color: AppColors.textHint),
+                                style: AppTextStyles.badge.copyWith(
+                                  color: AppColors.textHint,
+                                ),
                               ),
                             ],
                           ),

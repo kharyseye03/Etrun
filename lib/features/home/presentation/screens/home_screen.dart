@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/constants.dart';
 import '../../../../core/router/app_router.dart';
+import '../../../gyms/presentation/providers/gyms_providers.dart';
 import '../providers/home_providers.dart';
 import '../widgets/access_card_cta.dart';
 import '../widgets/home_header.dart';
@@ -24,7 +25,10 @@ class HomeScreen extends ConsumerWidget {
     final sections = <Widget>[
       HomeHeader(
         firstName: ref.watch(memberFirstNameProvider),
-        gymName: membership?.gymName ?? 'Ma salle',
+        gymName:
+            membership?.gymName ??
+            ref.watch(selectedGymProvider)?.name ??
+            'Ma salle',
       ),
       const SizedBox(height: AppDimens.xl),
       membership == null
@@ -39,9 +43,16 @@ class HomeScreen extends ConsumerWidget {
         NextClassCard(upcoming: upcoming),
         const SizedBox(height: AppDimens.xl),
       ],
-      Text('Ce mois-ci', style: AppTextStyles.title),
-      const SizedBox(height: AppDimens.md),
-      MonthStats(sessions: stats.sessions, streak: stats.streak, kcal: stats.kcal),
+      // Un nouveau membre n'a pas encore de séances à afficher.
+      if (membership != null) ...[
+        Text('Ce mois-ci', style: AppTextStyles.title),
+        const SizedBox(height: AppDimens.md),
+        MonthStats(
+          sessions: stats.sessions,
+          streak: stats.streak,
+          kcal: stats.kcal,
+        ),
+      ],
     ];
 
     return Scaffold(

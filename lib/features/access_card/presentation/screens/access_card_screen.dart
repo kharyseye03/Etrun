@@ -37,7 +37,11 @@ class AccessCardScreen extends ConsumerWidget {
               HoloPassCard(pass: pass)
                   .animate()
                   .fadeIn(duration: 500.ms)
-                  .scaleXY(begin: 0.94, curve: Curves.easeOutBack, duration: 700.ms),
+                  .scaleXY(
+                    begin: 0.94,
+                    curve: Curves.easeOutBack,
+                    duration: 700.ms,
+                  ),
               const SizedBox(height: AppDimens.xl),
               QrValidityBar(
                 refreshAfter: pass.refreshAfter,
@@ -48,7 +52,9 @@ class AccessCardScreen extends ConsumerWidget {
               Center(
                 child: Text(
                   'Fais glisser ton doigt pour incliner la carte',
-                  style: AppTextStyles.caption.copyWith(color: AppColors.textHint),
+                  style: AppTextStyles.caption.copyWith(
+                    color: AppColors.textHint,
+                  ),
                 ),
               ),
             ] else

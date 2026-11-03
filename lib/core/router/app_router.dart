@@ -7,6 +7,7 @@ import '../../features/account/presentation/screens/account_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/classes/presentation/screens/planning_screen.dart';
+import '../../features/gyms/presentation/screens/find_gym_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/starter/presentation/screens/welcome_screen.dart';
 import '../../features/training/presentation/screens/training_screen.dart';
@@ -17,6 +18,8 @@ abstract final class RoutePaths {
   static const String welcome = '/welcome';
   static const String login = '/login';
   static const String register = '/register';
+  static const String onboardingGym = '/register/gym';
+  static const String findGym = '/gyms/find';
   static const String home = '/home';
   static const String planning = '/planning';
   static const String accessCard = '/card';
@@ -32,13 +35,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.welcome,
         pageBuilder: (_, state) => _fade(state, const WelcomeScreen()),
       ),
-      GoRoute(
-        path: RoutePaths.login,
-        builder: (_, _) => const LoginScreen(),
-      ),
+      GoRoute(path: RoutePaths.login, builder: (_, _) => const LoginScreen()),
       GoRoute(
         path: RoutePaths.register,
         builder: (_, _) => const RegisterScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.onboardingGym,
+        builder: (_, _) => const FindGymScreen(onboarding: true),
+      ),
+      GoRoute(
+        path: RoutePaths.findGym,
+        builder: (_, _) => const FindGymScreen(),
       ),
       StatefulShellRoute.indexedStack(
         pageBuilder: (_, state, shell) => _fade(state, MainShell(shell: shell)),

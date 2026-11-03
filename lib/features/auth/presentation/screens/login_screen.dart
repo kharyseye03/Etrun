@@ -34,7 +34,9 @@ class LoginScreen extends StatelessWidget {
             onTap: () {},
             child: Text(
               'Mot de passe oublié ?',
-              style: AppTextStyles.caption.copyWith(color: AppColors.primaryText),
+              style: AppTextStyles.caption.copyWith(
+                color: AppColors.primaryText,
+              ),
             ),
           ),
         ),

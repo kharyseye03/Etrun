@@ -31,7 +31,10 @@ class ProgressRing extends StatelessWidget {
       builder: (_, progress, child) => CustomPaint(
         size: Size.square(size),
         painter: _RingPainter(progress: progress, stroke: stroke, color: color),
-        child: SizedBox.square(dimension: size, child: Center(child: child)),
+        child: SizedBox.square(
+          dimension: size,
+          child: Center(child: child),
+        ),
       ),
       child: child,
     );
@@ -39,7 +42,11 @@ class ProgressRing extends StatelessWidget {
 }
 
 class _RingPainter extends CustomPainter {
-  _RingPainter({required this.progress, required this.stroke, required this.color});
+  _RingPainter({
+    required this.progress,
+    required this.stroke,
+    required this.color,
+  });
 
   final double progress;
   final double stroke;

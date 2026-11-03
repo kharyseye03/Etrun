@@ -57,11 +57,17 @@ class _NextClassCardState extends State<NextClassCard> {
         children: [
           Row(
             children: [
-              Text('PROCHAIN COURS', style: AppTextStyles.badge.copyWith(color: AppColors.textHint)),
+              Text(
+                'PROCHAIN COURS',
+                style: AppTextStyles.badge.copyWith(color: AppColors.textHint),
+              ),
               const Spacer(),
               Text(
                 '${_hour.format(c.startsAt)} · ${c.durationMinutes} min',
-                style: AppTextStyles.data.copyWith(fontSize: 13, color: AppColors.textSecondary),
+                style: AppTextStyles.data.copyWith(
+                  fontSize: 13,
+                  color: AppColors.textSecondary,
+                ),
               ),
             ],
           ),
@@ -75,7 +81,10 @@ class _NextClassCardState extends State<NextClassCard> {
                   children: [
                     Text(c.name, style: AppTextStyles.title),
                     const SizedBox(height: 2),
-                    Text('${c.studio} · ${c.coach}', style: AppTextStyles.caption),
+                    Text(
+                      '${c.studio} · ${c.coach}',
+                      style: AppTextStyles.caption,
+                    ),
                   ],
                 ),
               ),
@@ -84,7 +93,12 @@ class _NextClassCardState extends State<NextClassCard> {
                 children: [
                   for (final (i, part) in [h, m, s].indexed) ...[
                     if (i > 0)
-                      Text(':', style: AppTextStyles.data.copyWith(color: AppColors.secondary)),
+                      Text(
+                        ':',
+                        style: AppTextStyles.data.copyWith(
+                          color: AppColors.secondary,
+                        ),
+                      ),
                     _RollingDigits(value: part),
                   ],
                 ],
@@ -108,9 +122,10 @@ class _RollingDigits extends StatelessWidget {
       duration: const Duration(milliseconds: 300),
       transitionBuilder: (child, anim) => ClipRect(
         child: SlideTransition(
-          position: Tween(begin: const Offset(0, 0.6), end: Offset.zero)
-              .chain(CurveTween(curve: Curves.easeOutCubic))
-              .animate(anim),
+          position: Tween(
+            begin: const Offset(0, 0.6),
+            end: Offset.zero,
+          ).chain(CurveTween(curve: Curves.easeOutCubic)).animate(anim),
           child: FadeTransition(opacity: anim, child: child),
         ),
       ),

@@ -30,21 +30,29 @@ class EmptyState extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 72,
-              height: 72,
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.border),
-              ),
-              child: Icon(icon, color: AppColors.primaryText, size: 30),
-            )
+                  width: 72,
+                  height: 72,
+                  decoration: BoxDecoration(
+                    color: AppColors.surface,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: AppColors.border),
+                  ),
+                  child: Icon(icon, color: AppColors.primaryText, size: 30),
+                )
                 .animate(onPlay: (c) => c.repeat(reverse: true))
                 .scaleXY(end: 1.06, duration: 1600.ms, curve: Curves.easeInOut),
             const SizedBox(height: AppDimens.xl),
-            Text(title, style: AppTextStyles.title, textAlign: TextAlign.center),
+            Text(
+              title,
+              style: AppTextStyles.title,
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(height: AppDimens.sm),
-            Text(message, style: AppTextStyles.caption, textAlign: TextAlign.center),
+            Text(
+              message,
+              style: AppTextStyles.caption,
+              textAlign: TextAlign.center,
+            ),
             if (actionLabel != null) ...[
               const SizedBox(height: AppDimens.xl),
               EtButton(label: actionLabel!, onPressed: onAction, expand: false),

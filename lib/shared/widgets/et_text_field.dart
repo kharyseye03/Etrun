@@ -53,7 +53,9 @@ class _EtTextFieldState extends State<EtTextField> {
                 ? IconButton(
                     onPressed: () => setState(() => _hidden = !_hidden),
                     icon: Icon(
-                      _hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                      _hidden
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined,
                       color: AppColors.textHint,
                       size: 20,
                     ),

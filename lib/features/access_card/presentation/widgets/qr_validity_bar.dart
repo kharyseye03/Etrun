@@ -57,13 +57,20 @@ class _QrValidityBarState extends State<QrValidityBar> {
       children: [
         Row(
           children: [
-            const Icon(Icons.shield_outlined, size: 16, color: AppColors.success),
+            const Icon(
+              Icons.shield_outlined,
+              size: 16,
+              color: AppColors.success,
+            ),
             const SizedBox(width: AppDimens.xs + 2),
             Text('Code sécurisé', style: AppTextStyles.caption),
             const Spacer(),
             Text(
               'Nouveau code dans ${seconds}s',
-              style: AppTextStyles.data.copyWith(fontSize: 13, color: AppColors.textSecondary),
+              style: AppTextStyles.data.copyWith(
+                fontSize: 13,
+                color: AppColors.textSecondary,
+              ),
             ),
           ],
         ),

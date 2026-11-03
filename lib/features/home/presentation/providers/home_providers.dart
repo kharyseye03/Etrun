@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../gyms/presentation/providers/gyms_providers.dart';
 import '../../data/models/membership.dart';
 import '../../data/models/upcoming_class.dart';
 
@@ -8,7 +9,10 @@ import '../../data/models/upcoming_class.dart';
 
 final memberFirstNameProvider = Provider<String>((_) => 'Awa');
 
-final membershipProvider = Provider<Membership?>((_) {
+/// Abonnement dans l'enseigne ouverte, `null` s'il n'y en a pas.
+final membershipProvider = Provider<Membership?>((ref) {
+  final gyms = ref.watch(myGymsProvider);
+  if (!gyms.subscribedIds.contains(gyms.selectedId)) return null;
   final now = DateTime.now();
   return Membership(
     planName: 'Premium Illimité',
@@ -19,7 +23,8 @@ final membershipProvider = Provider<Membership?>((_) {
   );
 });
 
-final upcomingClassProvider = Provider<UpcomingClass?>((_) {
+final upcomingClassProvider = Provider<UpcomingClass?>((ref) {
+  if (ref.watch(membershipProvider) == null) return null;
   return UpcomingClass(
     name: 'HIIT Burn',
     studio: 'Studio 2',

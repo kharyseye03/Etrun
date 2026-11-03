@@ -17,10 +17,26 @@ class MainShell extends StatelessWidget {
 
   static const _tabs = [
     (icon: Icons.home_outlined, active: Icons.home_rounded, label: 'Accueil'),
-    (icon: Icons.calendar_month_outlined, active: Icons.calendar_month_rounded, label: 'Planning'),
-    (icon: Icons.qr_code_2_rounded, active: Icons.qr_code_2_rounded, label: 'Ma carte'),
-    (icon: Icons.fitness_center_outlined, active: Icons.fitness_center_rounded, label: 'Entraînement'),
-    (icon: Icons.person_outline_rounded, active: Icons.person_rounded, label: 'Compte'),
+    (
+      icon: Icons.calendar_month_outlined,
+      active: Icons.calendar_month_rounded,
+      label: 'Planning',
+    ),
+    (
+      icon: Icons.qr_code_2_rounded,
+      active: Icons.qr_code_2_rounded,
+      label: 'Ma carte',
+    ),
+    (
+      icon: Icons.fitness_center_outlined,
+      active: Icons.fitness_center_rounded,
+      label: 'Entraînement',
+    ),
+    (
+      icon: Icons.person_outline_rounded,
+      active: Icons.person_rounded,
+      label: 'Compte',
+    ),
   ];
 
   /// Index de l'onglet central « Ma carte », mis en avant.
@@ -128,7 +144,12 @@ class _NavTab extends StatelessWidget {
               letterSpacing: 0,
               fontSize: 10.5,
             ),
-            child: Text(label, maxLines: 1, overflow: TextOverflow.fade, softWrap: false),
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.fade,
+              softWrap: false,
+            ),
           ),
           const SizedBox(height: 4),
           // Témoin d'onglet actif : un point vert qui s'allonge.

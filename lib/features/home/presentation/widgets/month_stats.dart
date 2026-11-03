@@ -20,11 +20,31 @@ class MonthStats extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(child: _Tile(icon: Icons.fitness_center_rounded, value: sessions, label: 'séances')),
+        Expanded(
+          child: _Tile(
+            icon: Icons.fitness_center_rounded,
+            value: sessions,
+            label: 'séances',
+          ),
+        ),
         const SizedBox(width: AppDimens.md),
-        Expanded(child: _Tile(icon: Icons.local_fire_department_rounded, value: streak, label: 'jours de série', accent: AppColors.secondary)),
+        Expanded(
+          child: _Tile(
+            icon: Icons.local_fire_department_rounded,
+            value: streak,
+            label: 'jours de série',
+            accent: AppColors.secondary,
+          ),
+        ),
         const SizedBox(width: AppDimens.md),
-        Expanded(child: _Tile(icon: Icons.bolt_rounded, value: kcal, label: 'kcal', accent: AppColors.secondary)),
+        Expanded(
+          child: _Tile(
+            icon: Icons.bolt_rounded,
+            value: kcal,
+            label: 'kcal',
+            accent: AppColors.secondary,
+          ),
+        ),
       ],
     );
   }
@@ -56,12 +76,19 @@ class _Tile extends StatelessWidget {
             fit: BoxFit.scaleDown,
             child: AnimatedCounter(
               value: value,
-              style: AppTextStyles.data.copyWith(fontSize: 22, fontWeight: FontWeight.w700),
+              style: AppTextStyles.data.copyWith(
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
           FittedBox(
             fit: BoxFit.scaleDown,
-            child: Text(label, style: AppTextStyles.caption.copyWith(fontSize: 12), maxLines: 1),
+            child: Text(
+              label,
+              style: AppTextStyles.caption.copyWith(fontSize: 12),
+              maxLines: 1,
+            ),
           ),
         ],
       ),
