@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/constants.dart';
 import 'pressable.dart';
 
-enum EtButtonVariant { primary, secondary, ghost }
+enum EtButtonVariant { primary, secondary, ghost, accent }
 
 /// Bouton de l'app. Une seule variante [EtButtonVariant.primary] par écran.
 class EtButton extends StatelessWidget {
@@ -32,6 +32,15 @@ class EtButton extends StatelessWidget {
     this.expand = false,
   }) : variant = EtButtonVariant.ghost;
 
+  /// Bouton lime, pour les écrans navy ou photo.
+  const EtButton.accent({
+    super.key,
+    required this.label,
+    this.onPressed,
+    this.icon,
+    this.expand = true,
+  }) : variant = EtButtonVariant.accent;
+
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
@@ -54,6 +63,11 @@ class EtButton extends StatelessWidget {
       EtButtonVariant.ghost => (
         Colors.transparent,
         AppColors.textSecondary,
+        Colors.transparent,
+      ),
+      EtButtonVariant.accent => (
+        AppColors.accent,
+        AppColors.onAccent,
         Colors.transparent,
       ),
     };

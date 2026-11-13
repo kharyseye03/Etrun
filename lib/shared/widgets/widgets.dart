@@ -7,4 +7,3 @@ export 'et_text_field.dart';
 export 'pressable.dart';
 export 'progress_ring.dart';
 export 'status_badge.dart';
-export 'step_indicator.dart';

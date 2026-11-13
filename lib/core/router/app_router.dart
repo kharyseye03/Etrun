@@ -11,8 +11,9 @@ import '../../features/classes/presentation/screens/planning_screen.dart';
 import '../../features/gyms/presentation/screens/find_gym_screen.dart';
 import '../../features/gyms/presentation/screens/my_gyms_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
+import '../../features/profile_setup/presentation/screens/profile_setup_screen.dart';
+import '../../features/starter/presentation/screens/onboarding_screen.dart';
 import '../../features/starter/presentation/screens/splash_screen.dart';
-import '../../features/starter/presentation/screens/welcome_screen.dart';
 import '../../features/training/presentation/screens/training_screen.dart';
 import '../../shared/layout/main_shell.dart';
 
@@ -22,8 +23,8 @@ abstract final class RoutePaths {
   static const String login = '/login';
   static const String register = '/register';
   static const String onboardingGym = '/register/gym';
+  static const String profileSetup = '/register/profile';
   static const String findGym = '/gyms/find';
-  static const String joinGym = '/gyms/join';
   static const String myGyms = '/gyms';
   static const String forgotPassword = '/forgot-password';
   static const String splash = '/';
@@ -41,7 +42,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: RoutePaths.splash, builder: (_, _) => const SplashScreen()),
       GoRoute(
         path: RoutePaths.welcome,
-        pageBuilder: (_, state) => _fade(state, const WelcomeScreen()),
+        pageBuilder: (_, state) => _fade(state, const OnboardingScreen()),
       ),
       GoRoute(path: RoutePaths.login, builder: (_, _) => const LoginScreen()),
       GoRoute(
@@ -65,8 +66,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const FindGymScreen(),
       ),
       GoRoute(
-        path: RoutePaths.joinGym,
-        builder: (_, _) => const FindGymScreen(mandatory: true),
+        path: RoutePaths.profileSetup,
+        pageBuilder: (_, state) => _fade(state, const ProfileSetupScreen()),
       ),
       StatefulShellRoute.indexedStack(
         pageBuilder: (_, state, shell) => _fade(state, MainShell(shell: shell)),

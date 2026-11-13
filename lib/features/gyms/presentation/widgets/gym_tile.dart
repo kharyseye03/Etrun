@@ -5,7 +5,7 @@ import '../../../../shared/widgets/widgets.dart';
 import '../../data/models/gym.dart';
 import 'gym_logo.dart';
 
-/// Ligne d'enseigne dans l'annuaire : logo, nom, villes, et action.
+/// Ligne d'enseigne dans l'annuaire : photo, nom, villes, et action.
 class GymTile extends StatelessWidget {
   const GymTile({
     super.key,
@@ -13,6 +13,8 @@ class GymTile extends StatelessWidget {
     required this.joined,
     required this.onTap,
   });
+
+  static const _photo = 84.0;
 
   final Gym gym;
   final bool joined;
@@ -22,18 +24,36 @@ class GymTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final meta = AppTextStyles.caption.copyWith(fontSize: 12);
+
     return EtCard(
       onTap: onTap,
-      padding: const EdgeInsets.all(AppDimens.md + 2),
+      radius: AppDimens.radiusLg,
+      padding: const EdgeInsets.all(AppDimens.md),
       child: Row(
         children: [
-          GymLogo(gym: gym),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(AppDimens.radiusMd + 2),
+            child: Image.asset(
+              gym.image,
+              width: _photo,
+              height: _photo,
+              fit: BoxFit.cover,
+              // Tant que la photo manque, le monogramme prend sa place.
+              errorBuilder: (_, _, _) => GymLogo(gym: gym, size: _photo),
+            ),
+          ),
           const SizedBox(width: AppDimens.md + 2),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(gym.name, style: AppTextStyles.cardTitle),
+                Text(
+                  gym.name,
+                  style: AppTextStyles.cardTitle.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 const SizedBox(height: 2),
                 Text(
                   gym.tagline,
@@ -41,26 +61,32 @@ class GymTile extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: AppDimens.xs + 2),
+                const SizedBox(height: AppDimens.sm),
                 Row(
                   children: [
                     const Icon(
                       Icons.place_outlined,
-                      size: 14,
+                      size: 15,
                       color: AppColors.textHint,
                     ),
                     const SizedBox(width: 3),
                     Flexible(
                       child: Text(
-                        '${gym.cities.join(' · ')}  —  ${gym.clubsLabel}',
-                        style: AppTextStyles.caption.copyWith(
-                          fontSize: 12,
-                          color: AppColors.textHint,
-                        ),
+                        gym.cities.join(' - '),
+                        style: meta,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
+                    Container(
+                      width: 1,
+                      height: 12,
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: AppDimens.sm,
+                      ),
+                      color: AppColors.border,
+                    ),
+                    Text(gym.clubsLabel, style: meta),
                   ],
                 ),
               ],
@@ -70,17 +96,16 @@ class GymTile extends StatelessWidget {
           joined
               ? const StatusBadge(label: 'Membre', status: BadgeStatus.success)
               : Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceRaised,
+                  width: 42,
+                  height: 42,
+                  decoration: const BoxDecoration(
+                    color: AppColors.navy,
                     shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.border),
                   ),
                   child: const Icon(
                     Icons.add_rounded,
-                    size: 20,
-                    color: AppColors.primaryText,
+                    size: 22,
+                    color: AppColors.accent,
                   ),
                 ),
         ],

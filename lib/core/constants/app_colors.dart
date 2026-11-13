@@ -1,59 +1,69 @@
 import 'dart:ui';
 
-/// Palette d'e_trun, reprise de charte-graphique-mobile.md.
+/// Palette validée par l'équipe : Midnight Navy, Cloud White, Electric Lime.
 ///
-/// Accent : vert fluo, en attendant la décision de l'équipe.
-///
-/// La charte nomme l'accent « Vert Énergie » et demande du texte noir
-/// dessus, mais donne l'hexa #3300FF (un bleu électrique). On suit
-/// l'intention. Variante bleue testée : primary #3300FF,
-/// onPrimary #F2F0E8 (le noir n'y contraste qu'à 2,5:1),
-/// primaryText #8B7DFF (le bleu pur est illisible sur fond noir).
+/// Thème clair : fond blanc, boutons navy, lime pour le texte des boutons
+/// et quelques touches. Le lime n'est jamais du texte sur fond clair
+/// (1,2:1, invisible) : seulement en aplat ou posé sur du navy.
+/// Les nuances de navy et de gris ci-dessous en sont dérivées.
 abstract final class AppColors {
+  // ── Couleurs brutes, identiques en mode clair et sombre ─
+  /// Midnight Navy, pour les écrans photo (onboarding).
+  static const Color navy = Color(0xFF102C40);
+
+  /// Cloud White, pour le texte posé sur une photo ou sur [navy].
+  static const Color cloud = Color(0xFFF7FAFC);
+
   // ── Marque ─────────────────────────────────────────────
-  /// Accent principal — boutons prioritaires, Pass QR, succès sportif.
-  static const Color primary = Color(0xFFC6FF3D);
+  /// Boutons prioritaires, Pass QR, éléments actifs.
+  static const Color primary = navy;
 
-  /// Texte et icônes posés sur [primary].
-  static const Color onPrimary = Color(0xFF060606);
+  /// Texte et icônes posés sur [primary] : le lime, pour la profondeur.
+  static const Color onPrimary = accent;
 
-  /// L'accent en texte, icône ou trait sur fond sombre.
-  static const Color primaryText = Color(0xFFC6FF3D);
+  /// L'accent en texte, icône ou trait sur fond clair.
+  static const Color primaryText = navy;
 
-  /// Orange Sprint — effort, calories, compte à rebours, annulation.
-  static const Color secondary = Color(0xFFFF6B00);
+  /// Electric Lime — aplats et touches, jamais en texte sur fond clair.
+  static const Color accent = Color(0xFFDBFF00);
 
-  // ── Surfaces (du plus sombre au plus clair) ────────────
-  /// Fond d'écran absolu, noir OLED.
-  static const Color background = Color(0xFF060606);
+  /// Texte et icônes posés sur [accent].
+  static const Color onAccent = navy;
 
-  /// Conteneurs secondaires, arrière-plan des listes.
-  static const Color surfaceSunken = Color(0xFF0C0E11);
+  /// Effort, calories, compte à rebours, annulation.
+  static const Color secondary = navy;
+
+  // ── Surfaces ───────────────────────────────────────────
+  /// Cloud White — fond d'écran.
+  static const Color background = cloud;
+
+  /// Champs de saisie, conteneurs secondaires.
+  static const Color surfaceSunken = Color(0xFFEEF2F6);
 
   /// Cartes de cours, fiches de séance, blocs de contenu.
-  static const Color surface = Color(0xFF15181C);
+  static const Color surface = Color(0xFFFFFFFF);
 
   /// Bottom sheets et dialogues.
-  static const Color surfaceRaised = Color(0xFF1E232A);
+  static const Color surfaceRaised = Color(0xFFFFFFFF);
 
   /// Filet de 1 pt autour des cartes.
-  static const Color border = Color(0xFF262B31);
+  static const Color border = Color(0xFFDCE3EA);
 
   /// Séparateur supérieur des tiroirs et modales.
-  static const Color borderRaised = Color(0xFF34383D);
+  static const Color borderRaised = Color(0xFFC9D3DC);
 
   // ── Texte ──────────────────────────────────────────────
-  static const Color textPrimary = Color(0xFFF2F0E8);
-  static const Color textSecondary = Color(0xFFA8A598);
-  static const Color textHint = Color(0xFF666C7B);
+  static const Color textPrimary = navy;
+  static const Color textSecondary = Color(0xFF4A6275);
+  static const Color textHint = Color(0xFF8597A6);
 
   // ── Statuts métier (fond du badge / texte et icône) ────
-  static const Color successBg = Color(0xFF14532D);
-  static const Color success = Color(0xFF22C55E);
-  static const Color warningBg = Color(0xFF78350F);
-  static const Color warning = Color(0xFFF59E0B);
-  static const Color errorBg = Color(0xFF450A0A);
-  static const Color error = Color(0xFFEF4444);
-  static const Color infoBg = Color(0xFF0C4A6E);
-  static const Color info = Color(0xFF38BDF8);
+  static const Color successBg = Color(0xFFDCFCE7);
+  static const Color success = Color(0xFF15803D);
+  static const Color warningBg = Color(0xFFFEF3C7);
+  static const Color warning = Color(0xFFB45309);
+  static const Color errorBg = Color(0xFFFEE2E2);
+  static const Color error = Color(0xFFB91C1C);
+  static const Color infoBg = Color(0xFFE0F2FE);
+  static const Color info = Color(0xFF0369A1);
 }

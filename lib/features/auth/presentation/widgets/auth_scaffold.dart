@@ -12,16 +12,12 @@ class AuthScaffold extends StatelessWidget {
     required this.subtitle,
     required this.fields,
     required this.footer,
-    this.step,
   });
 
   final String title;
   final String subtitle;
   final List<Widget> fields;
   final Widget footer;
-
-  /// Indicateur d'étape affiché sous le bouton retour (inscription).
-  final Widget? step;
 
   @override
   Widget build(BuildContext context) {
@@ -38,10 +34,6 @@ class AuthScaffold extends StatelessWidget {
                             alignment: Alignment.centerLeft,
                             child: EtBackButton(),
                           ),
-                          if (step != null) ...[
-                            const SizedBox(height: AppDimens.xl),
-                            step!,
-                          ],
                           const SizedBox(height: AppDimens.xxl),
                           Text(title, style: AppTextStyles.headline),
                           const SizedBox(height: AppDimens.sm),

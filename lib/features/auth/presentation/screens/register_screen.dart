@@ -8,15 +8,14 @@ import '../../../../shared/widgets/widgets.dart';
 import '../../../gyms/presentation/providers/gyms_providers.dart';
 import '../widgets/auth_scaffold.dart';
 
-/// Étape 1/2 de l'inscription : le compte global. L'enseigne se choisit
-/// juste après, sur Trouver ma salle.
+/// Inscription : le compte global. L'enseigne se choisit juste après, sur
+/// Trouver ma salle.
 class RegisterScreen extends ConsumerWidget {
   const RegisterScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return AuthScaffold(
-      step: const StepIndicator(current: 1, total: 2, label: 'Ton compte'),
       title: 'Créer ton compte',
       subtitle: 'Un seul compte pour toutes tes salles.',
       fields: const [

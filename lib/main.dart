@@ -20,10 +20,13 @@ class EtrunApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'e_trun',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.dark,
-      darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.dark,
+      theme: AppTheme.light,
+      themeMode: ThemeMode.light,
       routerConfig: ref.watch(appRouterProvider),
+      builder: (_, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.dark,
+        child: child!,
+      ),
     );
   }
 }

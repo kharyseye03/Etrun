@@ -15,7 +15,7 @@ final gymDirectoryProvider = Provider<List<Gym>>(
       tagline: 'Musculation, cardio et cours collectifs',
       cities: ['Dakar', 'Thiès'],
       clubCount: 4,
-      brandColor: Color(0xFFC6FF3D),
+      brandColor: Color(0xFF102C40),
     ),
     Gym(
       id: 'iron-temple',
@@ -23,7 +23,7 @@ final gymDirectoryProvider = Provider<List<Gym>>(
       tagline: 'Force athlétique et haltérophilie',
       cities: ['Dakar'],
       clubCount: 2,
-      brandColor: Color(0xFFFF6B00),
+      brandColor: Color(0xFFC2410C),
     ),
     Gym(
       id: 'pulse-studio',
@@ -31,7 +31,7 @@ final gymDirectoryProvider = Provider<List<Gym>>(
       tagline: 'HIIT, spinning et boxe',
       cities: ['Dakar', 'Saint-Louis'],
       clubCount: 3,
-      brandColor: Color(0xFF38BDF8),
+      brandColor: Color(0xFF0369A1),
     ),
     Gym(
       id: 'teranga-fitness',
@@ -39,23 +39,7 @@ final gymDirectoryProvider = Provider<List<Gym>>(
       tagline: 'La salle de quartier, ouverte 7 j/7',
       cities: ['Dakar', 'Thiès', 'Mbour'],
       clubCount: 6,
-      brandColor: Color(0xFFF2F0E8),
-    ),
-    Gym(
-      id: 'zen-loft',
-      name: 'Zen Loft',
-      tagline: 'Yoga, pilates et mobilité',
-      cities: ['Dakar'],
-      clubCount: 1,
-      brandColor: Color(0xFFA78BFA),
-    ),
-    Gym(
-      id: 'ocean-box',
-      name: 'Ocean Box',
-      tagline: 'Cross-training face à la mer',
-      cities: ['Saint-Louis', 'Mbour'],
-      clubCount: 2,
-      brandColor: Color(0xFF22C55E),
+      brandColor: Color(0xFF3F3F46),
     ),
   ],
 );

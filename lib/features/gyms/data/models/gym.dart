@@ -27,4 +27,8 @@ class Gym {
   }
 
   String get clubsLabel => clubCount > 1 ? '$clubCount salles' : '1 salle';
+
+  /// Photo de l'enseigne. shortcut: image locale de démo, à remplacer par
+  /// l'URL renvoyée par l'annuaire quand il existera côté serveur.
+  String get image => 'assets/images/gyms/$id.jpg';
 }

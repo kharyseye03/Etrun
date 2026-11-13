@@ -12,12 +12,12 @@ class LoginScreen extends ConsumerWidget {
   const LoginScreen({super.key});
 
   /// Où aller après connexion, selon les enseignes du membre (§2) :
-  /// aucune → Trouver ma salle, une seule → Accueil, plusieurs → choix.
+  /// aucune → Accueil « sans salle », une seule → Accueil, plusieurs → choix.
   void _routeAfterLogin(BuildContext context, WidgetRef ref) {
     final joined = ref.read(myGymsProvider).joinedIds;
     switch (joined.length) {
       case 0:
-        context.go(RoutePaths.joinGym);
+        context.go(RoutePaths.home);
       case 1:
         ref.read(myGymsProvider.notifier).select(joined.single);
         context.go(RoutePaths.home);

@@ -3,11 +3,11 @@ import 'package:flutter/services.dart';
 
 import '../constants/constants.dart';
 
-/// Thème unique de l'app : sombre, sans ombres, volumes marqués par
-/// un filet de bordure (règle 4.3 de la charte).
+/// Thème de l'app : clair, sans ombres, volumes marqués par un filet de
+/// bordure (règle 4.3 de la charte). Le mode sombre viendra en option.
 abstract final class AppTheme {
-  static ThemeData get dark {
-    const scheme = ColorScheme.dark(
+  static ThemeData get light {
+    const scheme = ColorScheme.light(
       primary: AppColors.primary,
       onPrimary: AppColors.onPrimary,
       secondary: AppColors.secondary,
@@ -25,7 +25,7 @@ abstract final class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
-      brightness: Brightness.dark,
+      brightness: Brightness.light,
       colorScheme: scheme,
       scaffoldBackgroundColor: AppColors.background,
       splashFactory: InkSparkle.splashFactory,
@@ -44,7 +44,7 @@ abstract final class AppTheme {
         elevation: 0,
         centerTitle: false,
         titleTextStyle: AppTextStyles.title,
-        systemOverlayStyle: SystemUiOverlayStyle.light,
+        systemOverlayStyle: SystemUiOverlayStyle.dark,
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,

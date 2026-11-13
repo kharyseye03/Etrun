@@ -91,14 +91,14 @@ class _HoloPassCardState extends State<HoloPassCard>
                 borderRadius: BorderRadius.circular(AppDimens.radiusLg + 4),
                 child: Stack(
                   children: [
-                    // Fond graphite.
+                    // Fond violet nuit.
                     const Positioned.fill(
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
-                            colors: [Color(0xFF1E232A), Color(0xFF0C0E11)],
+                            colors: [AppColors.surface, AppColors.background],
                           ),
                         ),
                       ),
@@ -220,22 +220,23 @@ class _QrBox extends StatelessWidget {
         key: ValueKey(data),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: AppColors.textPrimary,
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppColors.border),
         ),
         // Démo uniquement : en production on affiche l'image du serveur.
         child: QrImageView(
           data: data,
           size: 190,
           padding: EdgeInsets.zero,
-          backgroundColor: AppColors.textPrimary,
+          backgroundColor: AppColors.surface,
           eyeStyle: const QrEyeStyle(
             eyeShape: QrEyeShape.circle,
-            color: AppColors.background,
+            color: AppColors.navy,
           ),
           dataModuleStyle: const QrDataModuleStyle(
             dataModuleShape: QrDataModuleShape.circle,
-            color: AppColors.background,
+            color: AppColors.navy,
           ),
         ),
       ),

@@ -92,6 +92,36 @@ class MembershipCard extends StatelessWidget {
   }
 }
 
+/// Affiché tant que le membre n'a rejoint aucune salle.
+class NoGymCard extends StatelessWidget {
+  const NoGymCard({super.key, required this.onFind});
+
+  final VoidCallback onFind;
+
+  @override
+  Widget build(BuildContext context) {
+    return EtCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Rejoins ta salle', style: AppTextStyles.cardTitle),
+          const SizedBox(height: AppDimens.xs),
+          Text(
+            'Pour entrer avec ton QR, réserver tes cours et voir ton abonnement.',
+            style: AppTextStyles.caption,
+          ),
+          const SizedBox(height: AppDimens.lg),
+          EtButton(
+            label: 'Trouver ma salle',
+            icon: Icons.search_rounded,
+            onPressed: onFind,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// Affiché tant que le membre n'a pas d'abonnement actif.
 class NoMembershipCard extends StatelessWidget {
   const NoMembershipCard({super.key, this.onChoose});

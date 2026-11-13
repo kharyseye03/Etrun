@@ -19,23 +19,25 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final gym = ref.watch(selectedGymProvider);
     final membership = ref.watch(membershipProvider);
     final upcoming = ref.watch(upcomingClassProvider);
     final stats = ref.watch(monthStatsProvider);
+    void findGym() => context.push(RoutePaths.findGym);
 
     final sections = <Widget>[
       HomeHeader(
         firstName: ref.watch(memberFirstNameProvider),
-        gymName:
-            membership?.gymName ??
-            ref.watch(selectedGymProvider)?.name ??
-            'Ma salle',
-        onGymTap: () => showGymSwitcherSheet(context),
+        gymName: membership?.gymName ?? gym?.name ?? 'Bienvenue',
+        onGymTap: gym == null ? findGym : () => showGymSwitcherSheet(context),
       ),
       const SizedBox(height: AppDimens.xl),
-      membership == null
-          ? NoMembershipCard(onChoose: () {})
-          : MembershipCard(membership: membership),
+      if (gym == null)
+        NoGymCard(onFind: findGym)
+      else if (membership == null)
+        NoMembershipCard(onChoose: () {})
+      else
+        MembershipCard(membership: membership),
       const SizedBox(height: AppDimens.md),
       if (membership != null) ...[
         AccessCardCta(onTap: () => context.go(RoutePaths.accessCard)),
