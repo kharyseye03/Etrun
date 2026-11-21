@@ -46,13 +46,25 @@ class _JoinGymSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppDimens.xl),
-            GymLogo(gym: gym, size: 76)
-                .animate()
-                .scaleXY(
-                  begin: 0.7,
-                  duration: 500.ms,
-                  curve: Curves.easeOutBack,
+            ClipRRect(
+                  borderRadius: BorderRadius.circular(AppDimens.radiusLg),
+                  child: Image.asset(
+                    gym.image,
+                    width: double.infinity,
+                    height: 170,
+                    fit: BoxFit.cover,
+                    // Le monogramme reprend la main tant que la photo manque.
+                    errorBuilder: (_, _, _) => Container(
+                      width: double.infinity,
+                      height: 170,
+                      alignment: Alignment.center,
+                      color: gym.brandColor.withValues(alpha: 0.12),
+                      child: GymLogo(gym: gym, size: 76),
+                    ),
+                  ),
                 )
+                .animate()
+                .scaleXY(begin: 0.94, duration: 500.ms, curve: Curves.easeOutBack)
                 .fadeIn(),
             const SizedBox(height: AppDimens.lg),
             Text(

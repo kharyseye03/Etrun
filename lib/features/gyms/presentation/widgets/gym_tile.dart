@@ -65,9 +65,9 @@ class GymTile extends StatelessWidget {
                 Row(
                   children: [
                     const Icon(
-                      Icons.place_outlined,
+                      Icons.place_rounded,
                       size: 15,
-                      color: AppColors.textHint,
+                      color: AppColors.textSecondary,
                     ),
                     const SizedBox(width: 3),
                     Flexible(
@@ -86,6 +86,12 @@ class GymTile extends StatelessWidget {
                       ),
                       color: AppColors.border,
                     ),
+                    const Icon(
+                      Icons.groups_rounded,
+                      size: 16,
+                      color: AppColors.textSecondary,
+                    ),
+                    const SizedBox(width: 4),
                     Text(gym.clubsLabel, style: meta),
                   ],
                 ),
@@ -103,7 +109,7 @@ class GymTile extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
-                    Icons.add_rounded,
+                    Icons.arrow_forward_rounded,
                     size: 22,
                     color: AppColors.accent,
                   ),

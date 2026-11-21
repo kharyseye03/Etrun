@@ -13,6 +13,7 @@ import '../../features/gyms/presentation/screens/my_gyms_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/profile_setup/presentation/screens/profile_setup_screen.dart';
 import '../../features/starter/presentation/screens/onboarding_screen.dart';
+import '../../features/starter/presentation/screens/preparing_screen.dart';
 import '../../features/starter/presentation/screens/splash_screen.dart';
 import '../../features/training/presentation/screens/training_screen.dart';
 import '../../shared/layout/main_shell.dart';
@@ -24,6 +25,7 @@ abstract final class RoutePaths {
   static const String register = '/register';
   static const String onboardingGym = '/register/gym';
   static const String profileSetup = '/register/profile';
+  static const String preparing = '/preparing';
   static const String findGym = '/gyms/find';
   static const String myGyms = '/gyms';
   static const String forgotPassword = '/forgot-password';
@@ -68,6 +70,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePaths.profileSetup,
         pageBuilder: (_, state) => _fade(state, const ProfileSetupScreen()),
+      ),
+      GoRoute(
+        path: RoutePaths.preparing,
+        pageBuilder: (_, state) => _fade(state, const PreparingScreen()),
       ),
       StatefulShellRoute.indexedStack(
         pageBuilder: (_, state, shell) => _fade(state, MainShell(shell: shell)),
