@@ -19,7 +19,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.11.5
+  sdk: ^3.10.0
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -40,6 +40,7 @@ dependencies:
   flutter_animate: ^4.5.2
   intl: ^0.20.3
   qr_flutter: ^4.1.0
+  lottie: ^3.3.3
 
 dev_dependencies:
   flutter_test:
@@ -67,6 +68,7 @@ flutter:
     - assets/images/
     - assets/images/onboarding/
     - assets/images/gyms/
+    - assets/anim/
 
   # To add assets to your application, add an assets section, like this:
   # assets:
