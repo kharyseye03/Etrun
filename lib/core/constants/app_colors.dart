@@ -30,12 +30,16 @@ abstract final class AppColors {
   /// Texte et icônes posés sur [accent].
   static const Color onAccent = navy;
 
+  /// Teintes très pâles de [navy] et [accent], pour les tuiles d'icônes.
+  static const Color navyTint = Color(0xFFE4EAF0);
+  static const Color accentTint = Color(0xFFEFFFB8);
+
   /// Effort, calories, compte à rebours, annulation.
   static const Color secondary = navy;
 
   // ── Surfaces ───────────────────────────────────────────
-  /// Cloud White — fond d'écran.
-  static const Color background = cloud;
+  /// Blanc pur : Cloud White paraissait gris à côté des champs blancs.
+  static const Color background = Color(0xFFFFFFFF);
 
   /// Champs de saisie, conteneurs secondaires.
   static const Color surfaceSunken = Color(0xFFEEF2F6);

@@ -64,7 +64,11 @@ class _JoinGymSheet extends StatelessWidget {
                   ),
                 )
                 .animate()
-                .scaleXY(begin: 0.94, duration: 500.ms, curve: Curves.easeOutBack)
+                .scaleXY(
+                  begin: 0.94,
+                  duration: 500.ms,
+                  curve: Curves.easeOutBack,
+                )
                 .fadeIn(),
             const SizedBox(height: AppDimens.lg),
             Text(

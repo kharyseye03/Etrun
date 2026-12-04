@@ -142,9 +142,22 @@ class _FindGymScreenState extends ConsumerState<FindGymScreen> {
                 title: 'Aucune salle trouvée',
                 message: 'Essaie un autre nom ou une autre ville.',
               )
-            else
+            else ...[
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: Text(
+                  results.length > 1
+                      ? '${results.length} enseignes autour de toi'
+                      : '1 enseigne autour de toi',
+                  style: AppTextStyles.caption.copyWith(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppDimens.md + 2),
               for (final (i, gym) in results.indexed) ...[
-                if (i > 0) const SizedBox(height: AppDimens.md),
+                if (i > 0) const SizedBox(height: AppDimens.md + 2),
                 GymTile(
                       key: ValueKey(gym.id),
                       gym: gym,
@@ -155,6 +168,7 @@ class _FindGymScreenState extends ConsumerState<FindGymScreen> {
                     .fadeIn(delay: (70 * i).ms, duration: 350.ms)
                     .slideY(begin: 0.15, curve: Curves.easeOutCubic),
               ],
+            ],
           ],
         ),
       ),

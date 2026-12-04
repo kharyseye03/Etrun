@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/constants.dart';
 
-/// Champ de saisie avec libellé au-dessus.
+/// Champ de saisie : libellé au-dessus, fond blanc, contour navy au focus,
+/// tuile d'icône ou préfixe à gauche.
 class EtTextField extends StatefulWidget {
   const EtTextField({
     super.key,
@@ -12,7 +13,10 @@ class EtTextField extends StatefulWidget {
     this.keyboardType,
     this.obscure = false,
     this.prefixIcon,
+    this.prefixText,
+    this.iconTint = AppColors.navyTint,
     this.textInputAction,
+    this.onChanged,
   });
 
   final String label;
@@ -21,46 +25,126 @@ class EtTextField extends StatefulWidget {
   final TextInputType? keyboardType;
   final bool obscure;
   final IconData? prefixIcon;
+
+  /// Préfixe en pastille navy, comme l'indicatif « +221 ».
+  final String? prefixText;
+
+  /// Fond de la tuile d'icône.
+  final Color iconTint;
   final TextInputAction? textInputAction;
+  final ValueChanged<String>? onChanged;
 
   @override
   State<EtTextField> createState() => _EtTextFieldState();
 }
 
 class _EtTextFieldState extends State<EtTextField> {
+  late final _controller = widget.controller ?? TextEditingController();
   late bool _hidden = widget.obscure;
+
+  static const _radius = AppDimens.radiusMd + 2;
+
+  @override
+  void dispose() {
+    if (widget.controller == null) _controller.dispose();
+    super.dispose();
+  }
+
+  OutlineInputBorder _border(Color color, double width) => OutlineInputBorder(
+    borderRadius: BorderRadius.circular(_radius),
+    borderSide: BorderSide(color: color, width: width),
+  );
+
+  Widget? get _prefix {
+    final Widget? tile = widget.prefixText != null
+        ? Container(
+            height: 36,
+            padding: const EdgeInsets.symmetric(horizontal: AppDimens.md),
+            decoration: BoxDecoration(
+              color: AppColors.navy,
+              borderRadius: BorderRadius.circular(11),
+            ),
+            // widthFactor 1 : la pastille épouse son texte au lieu de
+            // prendre toute la largeur du champ.
+            child: Center(
+              widthFactor: 1,
+              child: Text(
+                widget.prefixText!,
+                style: AppTextStyles.button.copyWith(
+                  fontSize: 15,
+                  color: AppColors.accent,
+                ),
+              ),
+            ),
+          )
+        : widget.prefixIcon != null
+        ? Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: widget.iconTint,
+              borderRadius: BorderRadius.circular(11),
+            ),
+            child: Icon(widget.prefixIcon, size: 18, color: AppColors.navy),
+          )
+        : null;
+    if (tile == null) return null;
+    return Padding(
+      padding: const EdgeInsets.only(left: AppDimens.sm, right: AppDimens.md),
+      child: tile,
+    );
+  }
+
+  Widget? get _suffix {
+    if (!widget.obscure) return null;
+    return IconButton(
+      onPressed: () => setState(() => _hidden = !_hidden),
+      icon: Icon(
+        _hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+        color: AppColors.textSecondary,
+        size: 20,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(widget.label, style: AppTextStyles.caption),
-        const SizedBox(height: AppDimens.sm),
+        Text(
+          widget.label,
+          style: AppTextStyles.caption.copyWith(
+            fontWeight: FontWeight.w600,
+            color: AppColors.textPrimary,
+          ),
+        ),
+        const SizedBox(height: AppDimens.xs + 2),
         TextField(
-          controller: widget.controller,
+          controller: _controller,
           keyboardType: widget.keyboardType,
           obscureText: _hidden,
           textInputAction: widget.textInputAction,
           style: AppTextStyles.body,
-          cursorColor: AppColors.primaryText,
+          cursorColor: AppColors.navy,
+          onChanged: (v) {
+            widget.onChanged?.call(v);
+          },
           decoration: InputDecoration(
             hintText: widget.hint,
-            prefixIcon: widget.prefixIcon == null
-                ? null
-                : Icon(widget.prefixIcon, color: AppColors.textHint, size: 20),
-            suffixIcon: widget.obscure
-                ? IconButton(
-                    onPressed: () => setState(() => _hidden = !_hidden),
-                    icon: Icon(
-                      _hidden
-                          ? Icons.visibility_outlined
-                          : Icons.visibility_off_outlined,
-                      color: AppColors.textHint,
-                      size: 20,
-                    ),
-                  )
-                : null,
+            filled: true,
+            fillColor: AppColors.surface,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: AppDimens.md + 2,
+              vertical: AppDimens.lg,
+            ),
+            border: _border(AppColors.border, 1.5),
+            enabledBorder: _border(AppColors.border, 1.5),
+            focusedBorder: _border(AppColors.navy, 2),
+            prefixIcon: _prefix,
+            prefixIconConstraints: const BoxConstraints(minHeight: 36),
+            suffixIcon: _suffix,
+            suffixIconConstraints: const BoxConstraints(minHeight: 22),
           ),
         ),
       ],

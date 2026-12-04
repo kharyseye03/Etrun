@@ -12,12 +12,21 @@ class AuthScaffold extends StatelessWidget {
     required this.subtitle,
     required this.fields,
     required this.footer,
+    this.emphasis,
+    this.showLogo = false,
   });
+
+  /// Logo provisoire à la place du bouton retour (inscription).
+  final bool showLogo;
 
   final String title;
   final String subtitle;
   final List<Widget> fields;
   final Widget footer;
+
+  /// Fin du titre, à la ligne et en gras : « Créons votre / compte. ».
+  /// En navy et non en lime, illisible sur fond clair.
+  final String? emphasis;
 
   @override
   Widget build(BuildContext context) {
@@ -30,12 +39,31 @@ class AuthScaffold extends StatelessWidget {
                 padding: const EdgeInsets.all(AppDimens.xl),
                 children:
                     [
-                          const Align(
+                          Align(
                             alignment: Alignment.centerLeft,
-                            child: EtBackButton(),
+                            child: showLogo
+                                ? const _Logo()
+                                : const EtBackButton(filled: true),
                           ),
-                          const SizedBox(height: AppDimens.xxl),
-                          Text(title, style: AppTextStyles.headline),
+                          const SizedBox(height: AppDimens.xl),
+                          emphasis == null
+                              ? Text(title, style: AppTextStyles.headline)
+                              : Text.rich(
+                                  TextSpan(
+                                    children: [
+                                      TextSpan(
+                                        text: '$title\n',
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.w300,
+                                        ),
+                                      ),
+                                      TextSpan(text: emphasis),
+                                    ],
+                                  ),
+                                  style: AppTextStyles.headline.copyWith(
+                                    fontSize: 36,
+                                  ),
+                                ),
                           const SizedBox(height: AppDimens.sm),
                           Text(
                             subtitle,
@@ -64,6 +92,38 @@ class AuthScaffold extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// shortcut: logo provisoire (éclair + ETRUN), à remplacer par le vrai
+/// logo dès qu'il existe.
+class _Logo extends StatelessWidget {
+  const _Logo();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(
+            color: AppColors.navy,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: const Icon(Icons.bolt_rounded, color: AppColors.accent),
+        ),
+        const SizedBox(width: AppDimens.sm + 2),
+        Text(
+          'ETRUN',
+          style: AppTextStyles.cardTitle.copyWith(
+            fontWeight: FontWeight.w700,
+            letterSpacing: 2,
+          ),
+        ),
+      ],
     );
   }
 }
