@@ -5,86 +5,153 @@ import '../../../../core/constants/constants.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../../data/models/membership.dart';
 
-/// État de l'abonnement, avec l'anneau des jours restants.
+/// Carte navy de l'abonnement : formule, jours restants en grand et
+/// barre du temps écoulé.
 class MembershipCard extends StatelessWidget {
   const MembershipCard({super.key, required this.membership});
 
   final Membership membership;
 
-  static final _date = DateFormat('d MMM yyyy', 'fr_FR');
+  static final _date = DateFormat('d MMM', 'fr_FR');
 
   @override
   Widget build(BuildContext context) {
-    final now = DateTime.now();
-    final left = membership.daysLeft(now);
-    final ratio = membership.totalDays == 0 ? 0.0 : left / membership.totalDays;
+    final left = membership.daysLeft(DateTime.now());
+    final total = membership.totalDays;
+    final elapsed = total == 0 ? 1.0 : 1 - left / total;
+    final muted = AppColors.cloud.withValues(alpha: 0.72);
 
-    final (label, status, ringColor) = switch (membership.status) {
-      MembershipStatus.active => (
-        'Actif',
-        BadgeStatus.success,
-        AppColors.primaryText,
-      ),
-      MembershipStatus.expiringSoon => (
-        'Bientôt expiré',
-        BadgeStatus.warning,
-        AppColors.warning,
-      ),
-      MembershipStatus.expired => (
-        'Expiré',
-        BadgeStatus.error,
-        AppColors.error,
-      ),
-      MembershipStatus.suspended => (
-        'Suspendu',
-        BadgeStatus.error,
-        AppColors.error,
-      ),
+    final label = switch (membership.status) {
+      MembershipStatus.active => 'Actif',
+      MembershipStatus.expiringSoon => 'Bientôt expiré',
+      MembershipStatus.expired => 'Expiré',
+      MembershipStatus.suspended => 'Suspendu',
     };
+    // Lime quand tout va bien, blanc pour attirer l'œil sinon.
+    final badgeColor = membership.status == MembershipStatus.active
+        ? AppColors.accent
+        : AppColors.cloud;
 
-    return EtCard(
-      padding: const EdgeInsets.all(AppDimens.lg + 2),
-      child: Row(
+    return Container(
+      padding: const EdgeInsets.all(AppDimens.lg + 4),
+      decoration: BoxDecoration(
+        color: AppColors.navy,
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ProgressRing(
-            value: ratio,
-            color: ringColor,
-            size: 84,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                AnimatedCounter(
-                  value: left,
-                  style: AppTextStyles.data.copyWith(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w700,
-                  ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Mon abonnement',
+                      style: AppTextStyles.caption.copyWith(
+                        fontSize: 13,
+                        color: muted,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      membership.planName,
+                      style: AppTextStyles.cardTitle.copyWith(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.cloud,
+                      ),
+                    ),
+                  ],
                 ),
-                Text(
-                  'jours',
-                  style: AppTextStyles.caption.copyWith(fontSize: 11),
+              ),
+              Container(
+                height: 28,
+                padding: const EdgeInsets.symmetric(horizontal: 11),
+                decoration: BoxDecoration(
+                  color: badgeColor,
+                  borderRadius: BorderRadius.circular(AppDimens.radiusPill),
                 ),
-              ],
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 6,
+                      height: 6,
+                      decoration: const BoxDecoration(
+                        color: AppColors.navy,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 5),
+                    Text(
+                      label,
+                      style: AppTextStyles.caption.copyWith(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.navy,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppDimens.lg),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              AnimatedCounter(
+                value: left,
+                style: AppTextStyles.headline.copyWith(
+                  fontSize: 44,
+                  height: 1,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.accent,
+                ),
+              ),
+              const SizedBox(width: AppDimens.sm),
+              Text(
+                left > 1 ? 'jours restants' : 'jour restant',
+                style: AppTextStyles.caption.copyWith(
+                  fontSize: 15,
+                  color: AppColors.cloud.withValues(alpha: 0.85),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppDimens.lg),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(3),
+            child: LinearProgressIndicator(
+              value: elapsed.clamp(0, 1),
+              minHeight: 6,
+              backgroundColor: AppColors.cloud.withValues(alpha: 0.16),
+              color: AppColors.accent,
             ),
           ),
-          const SizedBox(width: AppDimens.lg + 2),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                StatusBadge(label: label, status: status),
-                const SizedBox(height: AppDimens.sm + 2),
-                Text(membership.planName, style: AppTextStyles.cardTitle),
-                const SizedBox(height: AppDimens.xs),
-                Text(
-                  'Expire le ${_date.format(membership.endDate)}',
-                  style: AppTextStyles.data.copyWith(
-                    fontSize: 13,
-                    color: AppColors.textSecondary,
-                  ),
+          const SizedBox(height: AppDimens.sm),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Depuis le ${_date.format(membership.startDate)}',
+                style: AppTextStyles.caption.copyWith(
+                  fontSize: 12,
+                  color: muted,
                 ),
-              ],
-            ),
+              ),
+              Text(
+                'Jusqu\'au ${_date.format(membership.endDate)}',
+                style: AppTextStyles.caption.copyWith(
+                  fontSize: 12,
+                  color: muted,
+                ),
+              ),
+            ],
           ),
         ],
       ),

@@ -14,6 +14,8 @@ Future<void> showGymSwitcherSheet(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
+    // Au-dessus de la barre du bas, pas dessous.
+    useRootNavigator: true,
     builder: (_) => const _GymSwitcherSheet(),
   );
 }

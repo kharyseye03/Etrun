@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/access_card/presentation/screens/access_card_screen.dart';
 import '../../features/account/presentation/screens/account_screen.dart';
 import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
@@ -32,7 +31,6 @@ abstract final class RoutePaths {
   static const String splash = '/';
   static const String home = '/home';
   static const String planning = '/planning';
-  static const String accessCard = '/card';
   static const String training = '/training';
   static const String account = '/account';
 }
@@ -40,6 +38,7 @@ abstract final class RoutePaths {
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: RoutePaths.splash,
+    //initialLocation: RoutePaths.home,
     routes: [
       GoRoute(path: RoutePaths.splash, builder: (_, _) => const SplashScreen()),
       GoRoute(
@@ -80,7 +79,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         branches: [
           _branch(RoutePaths.home, const HomeScreen()),
           _branch(RoutePaths.planning, const PlanningScreen()),
-          _branch(RoutePaths.accessCard, const AccessCardScreen()),
           _branch(RoutePaths.training, const TrainingScreen()),
           _branch(RoutePaths.account, const AccountScreen()),
         ],

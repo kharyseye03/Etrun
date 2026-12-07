@@ -6,7 +6,11 @@ class UpcomingClass {
     required this.coach,
     required this.startsAt,
     required this.durationMinutes,
+    this.spotsLeft,
   });
+
+  /// Places encore libres, quand la salle le communique.
+  final int? spotsLeft;
 
   final String name;
   final String studio;

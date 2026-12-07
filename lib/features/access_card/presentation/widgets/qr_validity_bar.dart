@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/constants/constants.dart';
 
-/// Jauge qui se vide jusqu'au renouvellement du QR, puis appelle
+/// Compte à rebours jusqu'au renouvellement du QR, puis appelle
 /// [onExpired] pour en demander un nouveau.
 class QrValidityBar extends StatefulWidget {
   const QrValidityBar({
@@ -50,45 +50,31 @@ class _QrValidityBarState extends State<QrValidityBar> {
 
   @override
   Widget build(BuildContext context) {
-    final ratio = _left.inMilliseconds / widget.lifetime.inMilliseconds;
     final seconds = _left.inSeconds + 1;
 
-    return Column(
-      children: [
-        Row(
-          children: [
-            const Icon(
-              Icons.shield_outlined,
-              size: 16,
-              color: AppColors.success,
-            ),
-            const SizedBox(width: AppDimens.xs + 2),
-            Text('Code sécurisé', style: AppTextStyles.caption),
-            const Spacer(),
-            Text(
-              'Nouveau code dans ${seconds}s',
-              style: AppTextStyles.data.copyWith(
-                fontSize: 13,
-                color: AppColors.textSecondary,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: AppDimens.sm),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(4),
-          child: TweenAnimationBuilder<double>(
-            tween: Tween(end: ratio.clamp(0, 1)),
-            duration: const Duration(milliseconds: 250),
-            builder: (_, v, _) => LinearProgressIndicator(
-              value: v,
-              minHeight: 4,
-              backgroundColor: AppColors.border,
-              color: AppColors.primaryText,
+    // Pastille sur fond navy (carte d'accès plein écran).
+    return Container(
+      height: 32,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      decoration: BoxDecoration(
+        color: AppColors.cloud.withValues(alpha: 0.10),
+        borderRadius: BorderRadius.circular(AppDimens.radiusPill),
+        border: Border.all(color: AppColors.cloud.withValues(alpha: 0.2)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.shield_outlined, size: 15, color: AppColors.accent),
+          const SizedBox(width: 7),
+          Text(
+            'Code sécurisé · nouveau dans ${seconds}s',
+            style: AppTextStyles.caption.copyWith(
+              fontSize: 13,
+              color: AppColors.cloud.withValues(alpha: 0.85),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
