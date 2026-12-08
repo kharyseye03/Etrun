@@ -152,7 +152,7 @@ class _NextCard extends StatelessWidget {
                   style: AppTextStyles.caption.copyWith(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.accent,
+                    color: AppColors.cloud.withValues(alpha: 0.8),
                   ),
                 ),
               ),

@@ -110,7 +110,7 @@ class MembershipCard extends StatelessWidget {
                   fontSize: 44,
                   height: 1,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.accent,
+                  color: AppColors.cloud,
                 ),
               ),
               const SizedBox(width: AppDimens.sm),

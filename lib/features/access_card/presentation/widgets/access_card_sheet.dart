@@ -54,9 +54,10 @@ class _AccessCard extends ConsumerWidget {
         title: 'Pas encore d\'abonnement',
         text: 'Ta carte apparaîtra ici dès que tu auras choisi une offre.',
         actionLabel: 'Choisir une offre',
-        // shortcut: ferme seulement la carte tant que l'écran Les offres
-        // n'existe pas ; y naviguer dès qu'il est construit.
-        onAction: () => Navigator.pop(context),
+        onAction: () {
+          Navigator.pop(context);
+          context.push(RoutePaths.plans);
+        },
       );
     } else if (!pass.isValid) {
       body = _Message(title: 'Accès indisponible', text: pass.invalidReason!);

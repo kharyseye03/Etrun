@@ -59,7 +59,7 @@ class WelcomeGymCard extends StatelessWidget {
                           width: 6,
                           height: 6,
                           decoration: const BoxDecoration(
-                            color: AppColors.accent,
+                            color: AppColors.cloud,
                             shape: BoxShape.circle,
                           ),
                         ),

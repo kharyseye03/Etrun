@@ -1,15 +1,16 @@
 import 'dart:ui';
 
-/// Palette validée par l'équipe : Midnight Navy, Cloud White, Electric Lime.
+/// Palette « lime adouci » (à valider avec l'équipe) : navy ardoise,
+/// Cloud White et un lime moins fluo.
 ///
-/// Thème clair : fond blanc, boutons navy, lime pour le texte des boutons
-/// et quelques touches. Le lime n'est jamais du texte sur fond clair
-/// (1,2:1, invisible) : seulement en aplat ou posé sur du navy.
+/// Thème clair : fond blanc, boutons navy à texte blanc. Le lime reste
+/// rare : bouton d'action principal, état actif, chiffre clé. Il n'est
+/// jamais du texte sur fond clair : seulement en aplat ou posé sur du navy.
 /// Les nuances de navy et de gris ci-dessous en sont dérivées.
 abstract final class AppColors {
   // ── Couleurs brutes, identiques en mode clair et sombre ─
-  /// Midnight Navy, pour les écrans photo (onboarding).
-  static const Color navy = Color(0xFF102C40);
+  /// Navy ardoise, pour les écrans photo (onboarding).
+  static const Color navy = Color(0xFF1F3B53);
 
   /// Cloud White, pour le texte posé sur une photo ou sur [navy].
   static const Color cloud = Color(0xFFF7FAFC);
@@ -18,21 +19,21 @@ abstract final class AppColors {
   /// Boutons prioritaires, Pass QR, éléments actifs.
   static const Color primary = navy;
 
-  /// Texte et icônes posés sur [primary] : le lime, pour la profondeur.
-  static const Color onPrimary = accent;
+  /// Texte et icônes posés sur [primary] : blanc, pour garder le lime rare.
+  static const Color onPrimary = cloud;
 
   /// L'accent en texte, icône ou trait sur fond clair.
   static const Color primaryText = navy;
 
-  /// Electric Lime — aplats et touches, jamais en texte sur fond clair.
-  static const Color accent = Color(0xFFDBFF00);
+  /// Lime adouci — aplats et touches, jamais en texte sur fond clair.
+  static const Color accent = Color(0xFFC5EE5A);
 
   /// Texte et icônes posés sur [accent].
   static const Color onAccent = navy;
 
   /// Teintes très pâles de [navy] et [accent], pour les tuiles d'icônes.
-  static const Color navyTint = Color(0xFFE4EAF0);
-  static const Color accentTint = Color(0xFFEFFFB8);
+  static const Color navyTint = Color(0xFFE6ECF1);
+  static const Color accentTint = Color(0xFFF0F9DC);
 
   /// Effort, calories, compte à rebours, annulation.
   static const Color secondary = navy;

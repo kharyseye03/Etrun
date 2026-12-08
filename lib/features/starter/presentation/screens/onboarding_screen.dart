@@ -110,8 +110,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      Color(0x00102C40),
-                      Color(0xE6102C40),
+                      Color(0x001F3B53),
+                      Color(0xE61F3B53),
                       AppColors.navy,
                     ],
                     stops: [0.45, 0.72, 1],

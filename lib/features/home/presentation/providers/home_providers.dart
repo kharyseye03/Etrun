@@ -11,10 +11,18 @@ import '../../data/models/upcoming_class.dart';
 final memberFirstNameProvider = Provider<String>((_) => 'Awa');
 final memberLastNameProvider = Provider<String>((_) => 'Diop');
 
+/// Abonnements achetés dans l'app pendant la session, par enseigne.
+/// shortcut: en mémoire seulement, à remplacer par l'API d'achat.
+final purchasedMembershipsProvider = StateProvider<Map<String, Membership>>(
+  (_) => const {},
+);
+
 /// Abonnement dans l'enseigne ouverte, `null` s'il n'y en a pas.
 final membershipProvider = Provider<Membership?>((ref) {
   final gyms = ref.watch(myGymsProvider);
   if (!gyms.subscribedIds.contains(gyms.selectedId)) return null;
+  final bought = ref.watch(purchasedMembershipsProvider)[gyms.selectedId];
+  if (bought != null) return bought;
   final now = DateTime.now();
   return Membership(
     planName: 'Premium Illimité',

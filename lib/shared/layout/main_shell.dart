@@ -137,9 +137,10 @@ class _NavTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Icône active en blanc : le point lime suffit à la signaler.
     final color = selected
-        ? AppColors.accent
-        : AppColors.cloud.withValues(alpha: 0.55);
+        ? AppColors.cloud
+        : AppColors.cloud.withValues(alpha: 0.5);
 
     return Semantics(
       button: true,

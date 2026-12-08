@@ -39,11 +39,11 @@ class HomeHeader extends StatelessWidget {
           child: Semantics(
             button: true,
             label: 'Mon profil',
-            // Anneau lime séparé du rond par un liseré blanc.
+            // Anneau clair séparé du rond par un liseré blanc.
             child: Container(
               padding: const EdgeInsets.all(2),
               decoration: const BoxDecoration(
-                color: AppColors.accent,
+                color: AppColors.navyTint,
                 shape: BoxShape.circle,
               ),
               child: Container(
@@ -65,7 +65,7 @@ class HomeHeader extends StatelessWidget {
                     style: AppTextStyles.cardTitle.copyWith(
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.accent,
+                      color: AppColors.cloud,
                     ),
                   ),
                 ),

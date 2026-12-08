@@ -6,10 +6,16 @@ import '../../features/account/presentation/screens/account_screen.dart';
 import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
+import '../../features/classes/data/models/gym_class.dart';
+import '../../features/classes/presentation/screens/class_detail_screen.dart';
 import '../../features/classes/presentation/screens/planning_screen.dart';
 import '../../features/gyms/presentation/screens/find_gym_screen.dart';
 import '../../features/gyms/presentation/screens/my_gyms_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
+import '../../features/plans/data/models/plan.dart';
+import '../../features/plans/presentation/screens/plan_confirmed_screen.dart';
+import '../../features/plans/presentation/screens/plan_recap_screen.dart';
+import '../../features/plans/presentation/screens/plans_screen.dart';
 import '../../features/profile_setup/presentation/screens/profile_setup_screen.dart';
 import '../../features/starter/presentation/screens/onboarding_screen.dart';
 import '../../features/starter/presentation/screens/preparing_screen.dart';
@@ -33,6 +39,10 @@ abstract final class RoutePaths {
   static const String planning = '/planning';
   static const String training = '/training';
   static const String account = '/account';
+  static const String plans = '/plans';
+  static const String planRecap = '/plans/recap';
+  static const String planConfirmed = '/plans/confirmed';
+  static const String classDetail = '/class';
 }
 
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -73,6 +83,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePaths.preparing,
         pageBuilder: (_, state) => _fade(state, const PreparingScreen()),
+      ),
+      GoRoute(path: RoutePaths.plans, builder: (_, _) => const PlansScreen()),
+      GoRoute(
+        path: RoutePaths.classDetail,
+        builder: (_, state) =>
+            ClassDetailScreen(course: state.extra! as GymClass),
+      ),
+      GoRoute(
+        path: RoutePaths.planRecap,
+        builder: (_, state) => PlanRecapScreen(plan: state.extra! as Plan),
+      ),
+      GoRoute(
+        path: RoutePaths.planConfirmed,
+        pageBuilder: (_, state) => _fade(state, const PlanConfirmedScreen()),
       ),
       StatefulShellRoute.indexedStack(
         pageBuilder: (_, state, shell) => _fade(state, MainShell(shell: shell)),

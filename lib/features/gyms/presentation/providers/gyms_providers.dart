@@ -88,6 +88,15 @@ class MyGymsNotifier extends Notifier<MyGymsState> {
       selectedId: gymId,
     );
   }
+
+  /// Abonnement acheté dans une enseigne.
+  void subscribe(String gymId) {
+    state = MyGymsState(
+      joinedIds: state.joinedIds,
+      subscribedIds: {...state.subscribedIds, gymId},
+      selectedId: state.selectedId,
+    );
+  }
 }
 
 final myGymsProvider = NotifierProvider<MyGymsNotifier, MyGymsState>(

@@ -48,7 +48,7 @@ class HomeScreen extends ConsumerWidget {
         NoGymCard(onFind: findGym)
       else if (membership == null) ...[
         // Nouveau membre : on donne envie plutôt que de dire « rien ici ».
-        WelcomeGymCard(gym: gym, onPlans: () {}),
+        WelcomeGymCard(gym: gym, onPlans: () => context.push(RoutePaths.plans)),
         if (classes.isNotEmpty) ...[
           const SizedBox(height: AppDimens.xl),
           _SectionTitle(
