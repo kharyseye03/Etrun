@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/constants.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../shared/widgets/widgets.dart';
+import '../../../training/presentation/providers/training_providers.dart';
 import '../widgets/setup_widgets.dart';
 
 const _sexes = [
@@ -13,40 +15,21 @@ const _sexes = [
   (label: 'Je préfère ne pas le dire', icon: null),
 ];
 
-const _goals = [
-  (
-    title: 'Perdre du poids',
-    subtitle: 'Brûler du gras en gardant ton énergie.',
-  ),
-  (
-    title: 'Prendre du muscle',
-    subtitle: 'Gagner en volume, séance après séance.',
-  ),
-  (
-    title: 'Gagner en force',
-    subtitle: 'Soulever plus lourd sur les gros mouvements.',
-  ),
-  (
-    title: 'Être en forme',
-    subtitle: 'Un mélange de cardio, force et mobilité.',
-  ),
-];
-
-/// Après l'inscription : qui tu es, ton objectif, ton rythme.
+/// Première visite de l'onglet Entraînement : qui tu es, ton objectif,
+/// ton rythme. Rouvert depuis « Mettre à jour » avec les réponses déjà là.
 ///
 /// D'abord le profil (sexe, âge, taille, poids), sans lequel un objectif
-/// n'a pas de sens, puis l'objectif et la fréquence. Tout est facultatif
-/// (« Passer ») et modifiable plus tard. Les réponses ne sont pas encore
-/// envoyées : l'API viendra au branchement (/fitness-tracker/members/…).
-class ProfileSetupScreen extends StatefulWidget {
+/// n'a pas de sens, puis l'objectif et la fréquence. « Passer » ramène à
+/// l'onglet sans rien enregistrer.
+class ProfileSetupScreen extends ConsumerStatefulWidget {
   const ProfileSetupScreen({super.key});
 
   @override
-  State<ProfileSetupScreen> createState() => _ProfileSetupScreenState();
+  ConsumerState<ProfileSetupScreen> createState() => _ProfileSetupScreenState();
 }
 
-class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
-  static const _steps = 6;
+class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
+  static const _steps = 7;
 
   final _pages = PageController();
   int _step = 0;
@@ -55,6 +38,9 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   int _birthYear = 1995;
   int _height = 170;
   double _weight = 70;
+
+  /// Poids visé ; tant qu'il n'est pas choisi, on part du poids actuel.
+  double? _target;
   int? _goal;
   final Set<int> _days = {};
 
@@ -62,27 +48,59 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
   String get _section => switch (_step) {
     < 4 => 'À propos de toi',
-    4 => 'Ton objectif',
+    4 || 5 => 'Ton objectif',
     _ => 'Ton rythme',
   };
 
   bool get _canContinue => switch (_step) {
     0 => _sex != null,
     4 => _goal != null,
-    5 => _days.isNotEmpty,
+    6 => _days.isNotEmpty,
     _ => true,
   };
 
   void _goTo(int step) {
     setState(() => _step = step);
-    _pages.animateToPage(
-      step,
-      duration: const Duration(milliseconds: 350),
-      curve: Curves.easeOutCubic,
+    // Après la frame : en arrivant au loader, l'en-tête disparaît et le
+    // redimensionnement du PageView couperait l'animation.
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _pages.animateToPage(
+        step,
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeOutCubic,
+      ),
     );
   }
 
-  void _finish() => context.go(RoutePaths.home);
+  @override
+  void initState() {
+    super.initState();
+    final p = ref.read(memberProfileProvider);
+    if (p != null) {
+      _sex = p.sex;
+      _birthYear = p.birthYear;
+      _height = p.height;
+      _weight = p.weight;
+      _target = p.targetWeight;
+      _goal = p.goal;
+      _days.addAll(p.days);
+    }
+  }
+
+  void _skip() => context.go(RoutePaths.training);
+
+  void _save() {
+    ref.read(memberProfileProvider.notifier).state = MemberProfile(
+      sex: _sex,
+      birthYear: _birthYear,
+      height: _height,
+      weight: _weight,
+      targetWeight: _target ?? _weight,
+      goal: _goal!,
+      days: _days.toList(),
+    );
+    context.go(RoutePaths.training);
+  }
 
   @override
   void dispose() {
@@ -109,13 +127,15 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                 _Header(
                   section: _section,
                   onBack: _step > 0 ? () => _goTo(_step - 1) : null,
-                  onSkip: _finish,
+                  onSkip: _skip,
                 ),
                 const SizedBox(height: AppDimens.lg),
                 StepProgress(current: _step, count: _steps),
                 const SizedBox(height: AppDimens.xl),
               ],
               Expanded(
+                // Clé : sinon le PageView est recréé quand l'en-tête disparaît.
+                key: const ValueKey('pages'),
                 child: PageView(
                   controller: _pages,
                   physics: const NeverScrollableScrollPhysics(),
@@ -179,7 +199,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                       helper: 'Il n\'y a pas de mauvaise réponse.',
                       child: Column(
                         children: [
-                          for (final (i, goal) in _goals.indexed) ...[
+                          for (final (i, goal) in trainingGoals.indexed) ...[
                             if (i > 0) const SizedBox(height: AppDimens.md),
                             OptionCard(
                               title: goal.title,
@@ -193,6 +213,16 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                     ),
                     _Question(
                       step: 5,
+                      title: 'Quel poids vises-tu ?',
+                      helper:
+                          "Ton cap. On suivra l'écart avec ton poids actuel.",
+                      child: WeightRuler(
+                        value: _target ?? _weight,
+                        onChanged: (v) => setState(() => _target = v),
+                      ),
+                    ),
+                    _Question(
+                      step: 6,
                       title: 'Quels jours peux-tu venir ?',
                       helper: 'Mieux vaut être régulier qu\'ambitieux.',
                       child: Column(
@@ -242,7 +272,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         ],
                       ),
                     ),
-                    _Preparing(onDone: _finish),
+                    _Preparing(onDone: _save),
                   ],
                 ),
               ),
@@ -366,7 +396,7 @@ class _Question extends StatelessWidget {
   }
 }
 
-/// « On prépare ton espace » : anneau de 0 à 100 %, puis l'Accueil.
+/// « On prépare ton programme » : anneau de 0 à 100 %, puis Entraînement.
 class _Preparing extends StatelessWidget {
   const _Preparing({required this.onDone});
 
@@ -402,7 +432,7 @@ class _Preparing extends StatelessWidget {
           ),
           const SizedBox(height: AppDimens.xxl),
           Text(
-            'ON PRÉPARE TON ESPACE',
+            'ON PRÉPARE TON PROGRAMME',
             style: AppTextStyles.badge.copyWith(color: AppColors.textSecondary),
           ),
           const SizedBox(height: AppDimens.sm),
@@ -417,7 +447,7 @@ class _Preparing extends StatelessWidget {
                 ? 'On note ton profil…'
                 : v < 0.7
                 ? 'On cale ton objectif et tes jours…'
-                : 'On prépare ton accueil…',
+                : 'On compose tes séances…',
             style: AppTextStyles.caption,
           ),
         ],

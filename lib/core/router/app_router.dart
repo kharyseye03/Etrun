@@ -29,7 +29,7 @@ abstract final class RoutePaths {
   static const String login = '/login';
   static const String register = '/register';
   static const String onboardingGym = '/register/gym';
-  static const String profileSetup = '/register/profile';
+  static const String profileSetup = '/training/setup';
   static const String preparing = '/preparing';
   static const String findGym = '/gyms/find';
   static const String myGyms = '/gyms';

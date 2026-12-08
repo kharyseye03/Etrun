@@ -89,6 +89,18 @@ class MyGymsNotifier extends Notifier<MyGymsState> {
     );
   }
 
+  /// Quitte une enseigne ; si c'était celle ouverte, ouvre la suivante.
+  void leave(String gymId) {
+    final joined = state.joinedIds.where((id) => id != gymId).toList();
+    state = MyGymsState(
+      joinedIds: joined,
+      subscribedIds: state.subscribedIds.difference({gymId}),
+      selectedId: state.selectedId == gymId
+          ? joined.firstOrNull
+          : state.selectedId,
+    );
+  }
+
   /// Abonnement acheté dans une enseigne.
   void subscribe(String gymId) {
     state = MyGymsState(

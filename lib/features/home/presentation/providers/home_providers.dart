@@ -10,6 +10,7 @@ import '../../data/models/upcoming_class.dart';
 
 final memberFirstNameProvider = Provider<String>((_) => 'Awa');
 final memberLastNameProvider = Provider<String>((_) => 'Diop');
+final memberEmailProvider = Provider<String>((_) => 'awa.diop@exemple.sn');
 
 /// Abonnements achetés dans l'app pendant la session, par enseigne.
 /// shortcut: en mémoire seulement, à remplacer par l'API d'achat.
