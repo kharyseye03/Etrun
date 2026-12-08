@@ -143,3 +143,18 @@ class BookingsNotifier extends Notifier<BookingsState> {
 final bookingsProvider = NotifierProvider<BookingsNotifier, BookingsState>(
   BookingsNotifier.new,
 );
+
+/// Cours réservés ou en liste d'attente sur les 7 prochains jours, par heure.
+final myBookingsProvider = Provider<List<GymClass>>((ref) {
+  final bookings = ref.watch(bookingsProvider);
+  final today = DateUtils.dateOnly(DateTime.now());
+  return [
+    for (var d = 0; d < 7; d++)
+      for (final c in ref.watch(
+        classesForDayProvider(today.add(Duration(days: d))),
+      ))
+        if (bookings.booked.contains(c.id) ||
+            bookings.waitlisted.contains(c.id))
+          c,
+  ];
+});

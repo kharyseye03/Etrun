@@ -11,7 +11,8 @@ import '../../../gyms/presentation/providers/gyms_providers.dart';
 import '../../data/models/gym_class.dart';
 import '../providers/classes_providers.dart';
 
-/// Planning : les cours de la salle jour par jour, sur 7 jours.
+/// Planning : les cours de la salle jour par jour sur 7 jours, ou mes
+/// réservations (onglet « Mes réservations »).
 class PlanningScreen extends ConsumerStatefulWidget {
   const PlanningScreen({super.key});
 
@@ -22,12 +23,14 @@ class PlanningScreen extends ConsumerStatefulWidget {
 class _PlanningScreenState extends ConsumerState<PlanningScreen> {
   final _today = DateUtils.dateOnly(DateTime.now());
   late DateTime _day = _today;
+  bool _mine = false;
 
   @override
   Widget build(BuildContext context) {
     final gym = ref.watch(selectedGymProvider);
     final classes = ref.watch(classesForDayProvider(_day));
     final bookings = ref.watch(bookingsProvider);
+    final mine = ref.watch(myBookingsProvider);
     final now = DateTime.now();
 
     return Scaffold(
@@ -61,57 +64,256 @@ class _PlanningScreenState extends ConsumerState<PlanningScreen> {
               ),
             ),
             const SizedBox(height: AppDimens.lg),
-            _DayStrip(
-              start: _today,
-              selected: _day,
-              onSelect: (d) => setState(() => _day = d),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppDimens.screenPadding,
+              ),
+              child: _Segment(
+                mine: _mine,
+                count: mine.length,
+                onChanged: (v) => setState(() => _mine = v),
+              ),
             ),
             const SizedBox(height: AppDimens.md),
-            Expanded(
-              child: classes.isEmpty
-                  ? const Center(
-                      child: Padding(
-                        padding: EdgeInsets.all(AppDimens.xl),
-                        child: EmptyState(
-                          icon: Icons.event_busy_rounded,
-                          title: 'Aucun cours',
-                          message: 'Rien de prévu ce jour-là.',
+            if (_mine)
+              Expanded(
+                child: _MyBookings(
+                  classes: mine,
+                  bookings: bookings,
+                  today: _today,
+                  onBrowse: () => setState(() => _mine = false),
+                ),
+              )
+            else ...[
+              _DayStrip(
+                start: _today,
+                selected: _day,
+                onSelect: (d) => setState(() => _day = d),
+              ),
+              const SizedBox(height: AppDimens.md),
+              Expanded(
+                child: classes.isEmpty
+                    ? const Center(
+                        child: Padding(
+                          padding: EdgeInsets.all(AppDimens.xl),
+                          child: EmptyState(
+                            icon: Icons.event_busy_rounded,
+                            title: 'Aucun cours',
+                            message: 'Rien de prévu ce jour-là.',
+                          ),
                         ),
+                      )
+                    : ListView.separated(
+                        key: ValueKey(_day),
+                        // Marge basse : la barre du bas passe par-dessus.
+                        padding: const EdgeInsets.fromLTRB(
+                          AppDimens.screenPadding,
+                          AppDimens.sm,
+                          AppDimens.screenPadding,
+                          130,
+                        ),
+                        itemCount: classes.length,
+                        separatorBuilder: (_, _) =>
+                            const SizedBox(height: AppDimens.sm + 2),
+                        itemBuilder: (_, i) {
+                          final c = classes[i];
+                          return _ClassRow(
+                                course: c,
+                                past: c.endsAt.isBefore(now),
+                                booked: bookings.booked.contains(c.id),
+                                waitlisted: bookings.waitlisted.contains(c.id),
+                                onTap: () => context.push(
+                                  RoutePaths.classDetail,
+                                  extra: c,
+                                ),
+                              )
+                              .animate(delay: (40 * i).ms)
+                              .fadeIn(duration: 300.ms)
+                              .slideY(begin: 0.08);
+                        },
                       ),
-                    )
-                  : ListView.separated(
-                      key: ValueKey(_day),
-                      // Marge basse : la barre du bas passe par-dessus.
-                      padding: const EdgeInsets.fromLTRB(
-                        AppDimens.screenPadding,
-                        AppDimens.sm,
-                        AppDimens.screenPadding,
-                        130,
-                      ),
-                      itemCount: classes.length,
-                      separatorBuilder: (_, _) =>
-                          const SizedBox(height: AppDimens.sm + 2),
-                      itemBuilder: (_, i) {
-                        final c = classes[i];
-                        return _ClassRow(
-                              course: c,
-                              past: c.endsAt.isBefore(now),
-                              booked: bookings.booked.contains(c.id),
-                              waitlisted: bookings.waitlisted.contains(c.id),
-                              onTap: () => context.push(
-                                RoutePaths.classDetail,
-                                extra: c,
-                              ),
-                            )
-                            .animate(delay: (40 * i).ms)
-                            .fadeIn(duration: 300.ms)
-                            .slideY(begin: 0.08);
-                      },
-                    ),
-            ),
+              ),
+            ],
           ],
         ),
       ),
+    );
+  }
+}
+
+/// « Cours | Mes réservations », pastille navy sous l'onglet actif.
+class _Segment extends StatelessWidget {
+  const _Segment({
+    required this.mine,
+    required this.count,
+    required this.onChanged,
+  });
+
+  final bool mine;
+  final int count;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget tab(String label, bool value) {
+      final on = mine == value;
+      return Expanded(
+        child: Semantics(
+          button: true,
+          selected: on,
+          child: Pressable(
+            onTap: () => onChanged(value),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              height: 40,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: on ? AppColors.navy : Colors.transparent,
+                borderRadius: BorderRadius.circular(AppDimens.radiusPill),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.button.copyWith(
+                        fontSize: 14,
+                        color: on ? AppColors.cloud : AppColors.textSecondary,
+                      ),
+                    ),
+                  ),
+                  if (value && count > 0) ...[
+                    const SizedBox(width: 6),
+                    Container(
+                      constraints: const BoxConstraints(minWidth: 20),
+                      height: 20,
+                      padding: const EdgeInsets.symmetric(horizontal: 5),
+                      alignment: Alignment.center,
+                      decoration: const BoxDecoration(
+                        color: AppColors.accent,
+                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                      ),
+                      child: Text(
+                        '$count',
+                        style: AppTextStyles.caption.copyWith(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.onAccent,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceSunken,
+        borderRadius: BorderRadius.circular(AppDimens.radiusPill),
+      ),
+      child: Row(
+        children: [tab('Cours', false), tab('Mes réservations', true)],
+      ),
+    );
+  }
+}
+
+/// Mes cours réservés ou en attente, regroupés par jour.
+class _MyBookings extends StatelessWidget {
+  const _MyBookings({
+    required this.classes,
+    required this.bookings,
+    required this.today,
+    required this.onBrowse,
+  });
+
+  final List<GymClass> classes;
+  final BookingsState bookings;
+  final DateTime today;
+  final VoidCallback onBrowse;
+
+  static final _date = DateFormat('EEEE d MMMM', 'fr_FR');
+
+  String _dayLabel(DateTime d) {
+    final diff = DateUtils.dateOnly(d).difference(today).inDays;
+    if (diff == 0) return "Aujourd'hui";
+    if (diff == 1) return 'Demain';
+    final s = _date.format(d);
+    return s[0].toUpperCase() + s.substring(1);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (classes.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppDimens.xl,
+            AppDimens.xl,
+            AppDimens.xl,
+            130,
+          ),
+          child: EmptyState(
+            icon: Icons.event_available_rounded,
+            title: 'Aucune réservation',
+            message: 'Réserve un cours et il apparaîtra ici.',
+            actionLabel: 'Voir les cours',
+            onAction: onBrowse,
+          ),
+        ),
+      );
+    }
+
+    final now = DateTime.now();
+    final children = <Widget>[];
+    DateTime? lastDay;
+    for (final c in classes) {
+      final day = DateUtils.dateOnly(c.startsAt);
+      if (day != lastDay) {
+        lastDay = day;
+        children.add(
+          Padding(
+            padding: EdgeInsets.only(
+              top: children.isEmpty ? 0 : AppDimens.lg,
+              bottom: AppDimens.sm,
+            ),
+            child: Text(_dayLabel(day), style: AppTextStyles.cardTitle),
+          ),
+        );
+      } else {
+        children.add(const SizedBox(height: AppDimens.sm + 2));
+      }
+      children.add(
+        _ClassRow(
+          course: c,
+          past: c.endsAt.isBefore(now),
+          booked: bookings.booked.contains(c.id),
+          waitlisted: bookings.waitlisted.contains(c.id),
+          onTap: () => context.push(RoutePaths.classDetail, extra: c),
+        ),
+      );
+    }
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(
+        AppDimens.screenPadding,
+        AppDimens.sm,
+        AppDimens.screenPadding,
+        130,
+      ),
+      children: children
+          .animate(interval: 30.ms)
+          .fadeIn(duration: 300.ms)
+          .slideY(begin: 0.06),
     );
   }
 }
