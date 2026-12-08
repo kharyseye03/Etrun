@@ -117,7 +117,11 @@ class BookingsState {
 
 class BookingsNotifier extends Notifier<BookingsState> {
   @override
-  BookingsState build() => const BookingsState();
+  // shortcut: HIIT Burn du jour réservé pour la démo, à remplacer par
+  // GET /classes/bookings au branchement de l'API.
+  BookingsState build() => BookingsState(
+    booked: {'${DateUtils.dateOnly(DateTime.now()).toIso8601String()}-3'},
+  );
 
   void book(String id) => state = BookingsState(
     booked: {...state.booked, id},

@@ -36,7 +36,8 @@ class _AccessCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final pass = ref.watch(accessPassProvider);
     final hasGym = ref.watch(selectedGymProvider) != null;
-    final hasMembership = ref.watch(membershipProvider) != null;
+    final membership = ref.watch(membershipProvider);
+    final hasMembership = membership != null;
 
     final Widget body;
     if (!hasGym) {
@@ -54,6 +55,16 @@ class _AccessCard extends ConsumerWidget {
         title: 'Pas encore d\'abonnement',
         text: 'Ta carte apparaîtra ici dès que tu auras choisi une offre.',
         actionLabel: 'Choisir une offre',
+        onAction: () {
+          Navigator.pop(context);
+          context.push(RoutePaths.plans);
+        },
+      );
+    } else if (membership.expiredAt(DateTime.now())) {
+      body = _Message(
+        title: 'Abonnement expiré',
+        text: "Renouvelle-le pour retrouver ta carte d'accès.",
+        actionLabel: 'Renouveler',
         onAction: () {
           Navigator.pop(context);
           context.push(RoutePaths.plans);

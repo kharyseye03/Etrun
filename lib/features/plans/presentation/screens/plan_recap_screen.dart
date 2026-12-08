@@ -58,6 +58,20 @@ class _PlanRecapScreenState extends ConsumerState<PlanRecapScreen> {
             ),
           },
         );
+    ref
+        .read(purchasesProvider.notifier)
+        .update(
+          (all) => [
+            (
+              plan: widget.plan.name,
+              gym: _club ?? gymName,
+              amount: widget.plan.price,
+              method: _method,
+              date: DateTime.now(),
+            ),
+            ...all,
+          ],
+        );
     ref.read(myGymsProvider.notifier).subscribe(gymId);
     context.go(RoutePaths.planConfirmed, extra: widget.plan);
   }
@@ -67,7 +81,12 @@ class _PlanRecapScreenState extends ConsumerState<PlanRecapScreen> {
     final plan = widget.plan;
     final gym = ref.watch(selectedGymProvider);
     final clubs = ref.watch(clubsProvider);
-    final start = DateUtils.dateOnly(DateTime.now());
+    final today = DateUtils.dateOnly(DateTime.now());
+    final current = ref.watch(membershipProvider);
+    // Renouvellement avant la fin : la nouvelle formule prend le relais.
+    final start = current == null || current.expiredAt(today)
+        ? today
+        : DateUtils.dateOnly(current.endDate).add(const Duration(days: 1));
     final end = plan.endFrom(start);
     // Une formule limitée à une salle demande laquelle, sauf si
     // l'enseigne n'en a qu'une.

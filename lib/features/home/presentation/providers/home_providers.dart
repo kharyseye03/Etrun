@@ -3,14 +3,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../gyms/presentation/providers/gyms_providers.dart';
 import '../../data/models/membership.dart';
-import '../../data/models/upcoming_class.dart';
+import '../../../classes/data/models/gym_class.dart';
+import '../../../classes/presentation/providers/classes_providers.dart';
 
 // Valeurs d'exemple le temps de construire l'UI. Au branchement de
 // l'API, seuls ces providers changent : les écrans n'y verront rien.
 
-final memberFirstNameProvider = Provider<String>((_) => 'Awa');
-final memberLastNameProvider = Provider<String>((_) => 'Diop');
-final memberEmailProvider = Provider<String>((_) => 'awa.diop@exemple.sn');
+// Modifiables depuis « Mon profil ».
+final memberFirstNameProvider = StateProvider<String>((_) => 'Awa');
+final memberLastNameProvider = StateProvider<String>((_) => 'Diop');
+final memberEmailProvider = StateProvider<String>((_) => 'awa.diop@exemple.sn');
 
 /// Abonnements achetés dans l'app pendant la session, par enseigne.
 /// shortcut: en mémoire seulement, à remplacer par l'API d'achat.
@@ -34,15 +36,15 @@ final membershipProvider = Provider<Membership?>((ref) {
   );
 });
 
-final upcomingClassProvider = Provider<UpcomingClass?>((ref) {
+/// Prochain cours réservé (pas la liste d'attente), s'il y en a un.
+final upcomingClassProvider = Provider<GymClass?>((ref) {
   if (ref.watch(membershipProvider) == null) return null;
-  return UpcomingClass(
-    name: 'HIIT Burn',
-    studio: 'Studio 2',
-    coach: 'Coach Ibrahima',
-    startsAt: DateTime.now().add(const Duration(hours: 2, minutes: 45)),
-    durationMinutes: 45,
-  );
+  final now = DateTime.now();
+  final booked = ref.watch(bookingsProvider).booked;
+  for (final c in ref.watch(myBookingsProvider)) {
+    if (booked.contains(c.id) && c.startsAt.isAfter(now)) return c;
+  }
+  return null;
 });
 
 /// Activité du jour et objectifs. Tout à zéro tant que les données santé
@@ -68,36 +70,14 @@ final todayActivityProvider =
       ),
     );
 
-/// Cours de la journée dans la salle ouverte.
-final todayClassesProvider = Provider<List<UpcomingClass>>((ref) {
-  if (ref.watch(selectedGymProvider) == null) return const [];
-  final today = DateUtils.dateOnly(DateTime.now());
-  return [
-    UpcomingClass(
-      name: 'HIIT Burn',
-      studio: 'Studio 2',
-      coach: 'Coach Ibrahima',
-      startsAt: today.add(const Duration(hours: 18, minutes: 30)),
-      durationMinutes: 45,
-      spotsLeft: 6,
-    ),
-    UpcomingClass(
-      name: 'Yoga Flow',
-      studio: 'Studio 1',
-      coach: 'Coach Fatou',
-      startsAt: today.add(const Duration(hours: 19, minutes: 30)),
-      durationMinutes: 60,
-      spotsLeft: 12,
-    ),
-    UpcomingClass(
-      name: 'Full Body',
-      studio: 'Studio 3',
-      coach: 'Coach Moussa',
-      startsAt: today.add(const Duration(hours: 20, minutes: 30)),
-      durationMinutes: 50,
-      spotsLeft: 3,
-    ),
-  ];
+/// Les 3 prochains cours du jour dans la salle ouverte (en cours ou à venir).
+final todayClassesProvider = Provider<List<GymClass>>((ref) {
+  final now = DateTime.now();
+  return ref
+      .watch(classesForDayProvider(DateUtils.dateOnly(now)))
+      .where((c) => c.endsAt.isAfter(now))
+      .take(3)
+      .toList();
 });
 
 /// Horaires du jour et affluence heure par heure dans la salle ouverte.

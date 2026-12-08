@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../core/constants/constants.dart';
 import '../../../../core/router/app_router.dart';
@@ -29,7 +30,12 @@ class TrainingScreen extends ConsumerWidget {
     return Scaffold(
       body: SafeArea(
         bottom: false,
-        child: profile == null ? const _Intro() : _Dashboard(profile: profile),
+        child: profile == null
+            ? const _Intro()
+            : _Dashboard(
+                profile: profile,
+                history: ref.watch(workoutHistoryProvider),
+              ),
       ),
     );
   }
@@ -117,21 +123,30 @@ class _Intro extends StatelessWidget {
 }
 
 class _Dashboard extends StatelessWidget {
-  const _Dashboard({required this.profile});
+  const _Dashboard({required this.profile, required this.history});
 
   final MemberProfile profile;
+  final List<WorkoutLog> history;
+
+  static final _date = DateFormat('EEE d MMM', 'fr_FR');
 
   @override
   Widget build(BuildContext context) {
     final goal = trainingGoals[profile.goal];
     final plan = weekPlan(profile);
-    final today = DateTime.now().weekday - 1;
+    final now = DateTime.now();
+    final today = now.weekday - 1;
+    final monday = DateUtils.dateOnly(now).subtract(Duration(days: today));
+    // Jours de cette semaine (0 = lundi) où une séance a été faite.
+    final doneDays = {
+      for (final log in history)
+        if (!log.date.isBefore(monday)) log.date.weekday - 1,
+    };
+    final done = doneDays.length.clamp(0, plan.length);
     final next = plan.firstWhere(
-      (s) => s.day >= today,
+      (s) => s.day > today || (s.day == today && !doneDays.contains(today)),
       orElse: () => plan.first,
     );
-    // shortcut: aucune séance n'est encore enregistrée — à brancher sur l'historique.
-    const done = 0;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(
@@ -177,9 +192,56 @@ class _Dashboard extends StatelessWidget {
           _WeekRow(
             day: _dayNames[s.day],
             workout: s.workout,
-            done: false,
+            done: doneDays.contains(s.day),
             isToday: s.day == today,
           ),
+        const SizedBox(height: AppDimens.xl),
+        const _Section(title: 'Historique'),
+        if (history.isEmpty)
+          Text(
+            'Tes séances terminées apparaîtront ici.',
+            style: AppTextStyles.caption,
+          )
+        else
+          for (final log in history.take(5))
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppDimens.sm),
+              child: EtCard(
+                padding: const EdgeInsets.all(AppDimens.md),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: AppColors.accentTint,
+                        borderRadius: BorderRadius.circular(AppDimens.radiusSm),
+                      ),
+                      child: const Icon(
+                        Icons.check_rounded,
+                        size: 20,
+                        color: AppColors.navy,
+                      ),
+                    ),
+                    const SizedBox(width: AppDimens.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(log.name, style: AppTextStyles.cardTitle),
+                          const SizedBox(height: 2),
+                          Text(
+                            '${_date.format(log.date)} · '
+                            '${log.duration.inMinutes} min · ${log.sets} séries',
+                            style: AppTextStyles.caption,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
       ].animate(interval: 40.ms).fadeIn(duration: 300.ms).slideY(begin: 0.04),
     );
   }
@@ -358,10 +420,8 @@ class _NextWorkout extends StatelessWidget {
           EtButton(
             label: 'Commencer la séance',
             variant: EtButtonVariant.accent,
-            // shortcut: écran « séance en cours » pas encore codé.
-            onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('La séance guidée arrive bientôt.')),
-            ),
+            onPressed: () =>
+                context.push(RoutePaths.workoutSession, extra: workout),
           ),
         ],
       ),

@@ -8,6 +8,7 @@ import '../../../../core/router/app_router.dart';
 import '../../../gyms/presentation/providers/gyms_providers.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../../../gyms/presentation/widgets/gym_switcher_sheet.dart';
+import '../../../notifications/presentation/providers/notifications_providers.dart';
 import '../providers/home_providers.dart';
 import '../widgets/gym_live_card.dart';
 import '../widgets/home_header.dart';
@@ -42,6 +43,8 @@ class HomeScreen extends ConsumerWidget {
         gymName: gym?.name,
         onGymTap: gym == null ? findGym : () => showGymSwitcherSheet(context),
         onAvatarTap: () => context.go(RoutePaths.account),
+        onBellTap: () => context.push(RoutePaths.notifications),
+        unread: ref.watch(unreadCountProvider),
       ),
       const SizedBox(height: AppDimens.xl),
       if (gym == null)
@@ -59,7 +62,10 @@ class HomeScreen extends ConsumerWidget {
           TodayTimeline(classes: classes),
         ],
       ] else
-        MembershipCard(membership: membership),
+        MembershipCard(
+          membership: membership,
+          onRenew: () => context.push(RoutePaths.plans),
+        ),
       if (upcoming != null) ...[gap, NextClassCard(upcoming: upcoming)],
       if (gym != null) ...[
         const SizedBox(height: AppDimens.xl),

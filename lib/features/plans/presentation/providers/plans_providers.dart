@@ -89,3 +89,25 @@ final plansProvider = Provider<List<Plan>>((ref) {
     ),
   ];
 });
+
+typedef Purchase = ({
+  String plan,
+  String gym,
+  int amount,
+  PaymentMethod method,
+  DateTime date,
+});
+
+/// Achats du membre, le plus récent d'abord.
+/// shortcut: en mémoire avec un achat de démo, à remplacer par l'API.
+final purchasesProvider = StateProvider<List<Purchase>>(
+  (_) => [
+    (
+      plan: 'Premium Illimité',
+      gym: 'FitClub Plateau',
+      amount: 65000,
+      method: PaymentMethod.wave,
+      date: DateTime.now().subtract(const Duration(days: 17)),
+    ),
+  ],
+);

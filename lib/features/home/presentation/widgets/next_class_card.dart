@@ -1,17 +1,19 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/constants/constants.dart';
 import '../../../../shared/widgets/widgets.dart';
-import '../../data/models/upcoming_class.dart';
+import '../../../../core/router/app_router.dart';
+import '../../../classes/data/models/gym_class.dart';
 
 /// Prochain cours réservé : tuile horaire, détails et « dans 2 h 45 ».
 class NextClassCard extends StatefulWidget {
   const NextClassCard({super.key, required this.upcoming});
 
-  final UpcomingClass upcoming;
+  final GymClass upcoming;
 
   @override
   State<NextClassCard> createState() => _NextClassCardState();
@@ -65,7 +67,7 @@ class _NextClassCardState extends State<NextClassCard> {
     final left = c.startsAt.difference(now);
 
     return EtCard(
-      onTap: () {},
+      onTap: () => context.push(RoutePaths.classDetail, extra: c),
       radius: 22,
       padding: const EdgeInsets.all(AppDimens.lg),
       child: Row(

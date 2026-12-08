@@ -141,3 +141,68 @@ List<({int day, Workout workout})> weekPlan(MemberProfile p) {
       (day: d, workout: program[i % program.length]),
   ];
 }
+
+typedef Move = ({String name, int sets, String reps});
+
+/// shortcut: exercices d'exemple par objectif, en attendant l'API.
+const _moves = <List<Move>>[
+  [
+    (name: 'Vélo', sets: 1, reps: '8 min'),
+    (name: 'Burpees', sets: 3, reps: '12'),
+    (name: 'Rameur', sets: 1, reps: '6 min'),
+    (name: 'Mountain climbers', sets: 3, reps: '30 s'),
+    (name: 'Squats sautés', sets: 3, reps: '15'),
+    (name: 'Corde à sauter', sets: 3, reps: '1 min'),
+    (name: 'Gainage', sets: 3, reps: '40 s'),
+    (name: 'Tapis incliné', sets: 1, reps: '10 min'),
+  ],
+  [
+    (name: 'Développé couché', sets: 4, reps: '10'),
+    (name: 'Tirage vertical', sets: 4, reps: '10'),
+    (name: 'Squat', sets: 4, reps: '10'),
+    (name: 'Presse à cuisses', sets: 3, reps: '12'),
+    (name: 'Développé militaire', sets: 3, reps: '10'),
+    (name: 'Curl biceps', sets: 3, reps: '12'),
+    (name: 'Extension triceps', sets: 3, reps: '12'),
+    (name: 'Crunchs', sets: 3, reps: '20'),
+  ],
+  [
+    (name: 'Squat barre', sets: 5, reps: '5'),
+    (name: 'Développé couché', sets: 5, reps: '5'),
+    (name: 'Soulevé de terre', sets: 5, reps: '3'),
+    (name: 'Tractions lestées', sets: 4, reps: '5'),
+    (name: 'Fentes bulgares', sets: 3, reps: '8'),
+    (name: 'Rowing barre', sets: 4, reps: '6'),
+  ],
+  [
+    (name: 'Rameur', sets: 1, reps: '5 min'),
+    (name: 'Pompes', sets: 3, reps: '12'),
+    (name: 'Squats', sets: 3, reps: '15'),
+    (name: 'Kettlebell swing', sets: 3, reps: '15'),
+    (name: 'Fentes', sets: 3, reps: '12'),
+    (name: 'Gainage', sets: 3, reps: '45 s'),
+    (name: 'Étirements', sets: 1, reps: '5 min'),
+  ],
+];
+
+/// Les exercices d'une séance, tirés du répertoire de l'objectif.
+List<Move> movesFor(int goal, Workout w) {
+  final pool = _moves[goal];
+  final start = _programs[goal].indexOf(w).clamp(0, pool.length - 1);
+  return [
+    for (var i = 0; i < w.exercises; i++) pool[(start + i) % pool.length],
+  ];
+}
+
+/// Une séance terminée.
+typedef WorkoutLog = ({
+  String name,
+  DateTime date,
+  Duration duration,
+  int exercises,
+  int sets,
+});
+
+/// shortcut: historique en mémoire, perdu au redémarrage — à brancher sur
+/// l'API (séances du membre).
+final workoutHistoryProvider = StateProvider<List<WorkoutLog>>((_) => const []);

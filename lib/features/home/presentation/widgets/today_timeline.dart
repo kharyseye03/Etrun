@@ -1,10 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/constants/constants.dart';
-import '../../data/models/upcoming_class.dart';
+import '../../../../core/router/app_router.dart';
+import '../../../../shared/widgets/widgets.dart';
+import '../../../classes/data/models/gym_class.dart';
 
 /// Cours du jour en frise : le prochain à venir ressort en carte navy,
 /// les suivants en lignes simples reliées par un trait.
@@ -12,7 +15,7 @@ class TodayTimeline extends StatefulWidget {
   const TodayTimeline({super.key, required this.classes});
 
   /// Triés par heure de début.
-  final List<UpcomingClass> classes;
+  final List<GymClass> classes;
 
   @override
   State<TodayTimeline> createState() => _TodayTimelineState();
@@ -48,12 +51,15 @@ class _TodayTimelineState extends State<TodayTimeline> {
           _Step(
             highlighted: i == next,
             last: i == widget.classes.length - 1,
-            child: i == next
-                ? _NextCard(
-                    course: course,
-                    left: course.startsAt.difference(now),
-                  )
-                : _Row(course: course),
+            child: Pressable(
+              onTap: () => context.push(RoutePaths.classDetail, extra: course),
+              child: i == next
+                  ? _NextCard(
+                      course: course,
+                      left: course.startsAt.difference(now),
+                    )
+                  : _Row(course: course),
+            ),
           ),
       ],
     );
@@ -127,7 +133,7 @@ String _countdown(Duration left) {
 class _NextCard extends StatelessWidget {
   const _NextCard({required this.course, required this.left});
 
-  final UpcomingClass course;
+  final GymClass course;
   final Duration left;
 
   @override
@@ -156,24 +162,23 @@ class _NextCard extends StatelessWidget {
                   ),
                 ),
               ),
-              if (spots != null)
-                Container(
-                  height: 24,
-                  padding: const EdgeInsets.symmetric(horizontal: 9),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: AppColors.accent,
-                    borderRadius: BorderRadius.circular(AppDimens.radiusPill),
-                  ),
-                  child: Text(
-                    _spots(spots),
-                    style: AppTextStyles.caption.copyWith(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.navy,
-                    ),
+              Container(
+                height: 24,
+                padding: const EdgeInsets.symmetric(horizontal: 9),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: AppColors.accent,
+                  borderRadius: BorderRadius.circular(AppDimens.radiusPill),
+                ),
+                child: Text(
+                  _spots(spots),
+                  style: AppTextStyles.caption.copyWith(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.navy,
                   ),
                 ),
+              ),
             ],
           ),
           const SizedBox(height: 10),
@@ -223,7 +228,7 @@ class _NextCard extends StatelessWidget {
 class _Row extends StatelessWidget {
   const _Row({required this.course});
 
-  final UpcomingClass course;
+  final GymClass course;
 
   @override
   Widget build(BuildContext context) {
@@ -270,15 +275,14 @@ class _Row extends StatelessWidget {
               ],
             ),
           ),
-          if (spots != null)
-            Text(
-              _spots(spots),
-              style: AppTextStyles.caption.copyWith(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textSecondary,
-              ),
+          Text(
+            _spots(spots),
+            style: AppTextStyles.caption.copyWith(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textSecondary,
             ),
+          ),
         ],
       ),
     );

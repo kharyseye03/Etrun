@@ -13,7 +13,13 @@ class HomeHeader extends StatelessWidget {
     required this.gymName,
     required this.onGymTap,
     required this.onAvatarTap,
+    required this.onBellTap,
+    this.unread = 0,
   });
+
+  /// Ouvre les notifications ; un point navy tant qu'il y a du non lu.
+  final VoidCallback onBellTap;
+  final int unread;
 
   final String firstName;
   final String lastName;
@@ -134,10 +140,12 @@ class HomeHeader extends StatelessWidget {
         ),
         const SizedBox(width: AppDimens.md),
         Pressable(
-          onTap: () {},
+          onTap: onBellTap,
           child: Semantics(
             button: true,
-            label: 'Notifications',
+            label: unread > 0
+                ? 'Notifications, $unread non lues'
+                : 'Notifications',
             child: Container(
               width: 48,
               height: 48,
@@ -150,19 +158,23 @@ class HomeHeader extends StatelessWidget {
                 alignment: Alignment.center,
                 children: [
                   const Icon(Icons.notifications_none_rounded, size: 23),
-                  Positioned(
-                    top: 11,
-                    right: 12,
-                    child: Container(
-                      width: 9,
-                      height: 9,
-                      decoration: BoxDecoration(
-                        color: AppColors.navy,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.surface, width: 2),
+                  if (unread > 0)
+                    Positioned(
+                      top: 11,
+                      right: 12,
+                      child: Container(
+                        width: 9,
+                        height: 9,
+                        decoration: BoxDecoration(
+                          color: AppColors.navy,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: AppColors.surface,
+                            width: 2,
+                          ),
+                        ),
                       ),
                     ),
-                  ),
                 ],
               ),
             ),

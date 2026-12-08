@@ -20,7 +20,13 @@ import '../../features/profile_setup/presentation/screens/profile_setup_screen.d
 import '../../features/starter/presentation/screens/onboarding_screen.dart';
 import '../../features/starter/presentation/screens/preparing_screen.dart';
 import '../../features/starter/presentation/screens/splash_screen.dart';
+import '../../features/account/presentation/screens/change_password_screen.dart';
+import '../../features/account/presentation/screens/edit_profile_screen.dart';
+import '../../features/account/presentation/screens/purchases_screen.dart';
+import '../../features/notifications/presentation/screens/notifications_screen.dart';
+import '../../features/training/presentation/providers/training_providers.dart';
 import '../../features/training/presentation/screens/training_screen.dart';
+import '../../features/training/presentation/screens/workout_session_screen.dart';
 import '../../shared/layout/main_shell.dart';
 
 /// Route path constants.
@@ -43,6 +49,11 @@ abstract final class RoutePaths {
   static const String planRecap = '/plans/recap';
   static const String planConfirmed = '/plans/confirmed';
   static const String classDetail = '/class';
+  static const String workoutSession = '/workout';
+  static const String notifications = '/notifications';
+  static const String editProfile = '/account/profile';
+  static const String changePassword = '/account/password';
+  static const String purchases = '/account/purchases';
 }
 
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -85,6 +96,27 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         pageBuilder: (_, state) => _fade(state, const PreparingScreen()),
       ),
       GoRoute(path: RoutePaths.plans, builder: (_, _) => const PlansScreen()),
+      GoRoute(
+        path: RoutePaths.editProfile,
+        builder: (_, _) => const EditProfileScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.changePassword,
+        builder: (_, _) => const ChangePasswordScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.purchases,
+        builder: (_, _) => const PurchasesScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.notifications,
+        builder: (_, _) => const NotificationsScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.workoutSession,
+        builder: (_, state) =>
+            WorkoutSessionScreen(workout: state.extra! as Workout),
+      ),
       GoRoute(
         path: RoutePaths.classDetail,
         builder: (_, state) =>

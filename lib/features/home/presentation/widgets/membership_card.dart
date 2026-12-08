@@ -8,27 +8,32 @@ import '../../data/models/membership.dart';
 /// Carte navy de l'abonnement : formule, jours restants en grand et
 /// barre du temps écoulé.
 class MembershipCard extends StatelessWidget {
-  const MembershipCard({super.key, required this.membership});
+  const MembershipCard({super.key, required this.membership, this.onRenew});
 
   final Membership membership;
+
+  /// Bouton « Renouveler » quand l'abonnement expire bientôt ou a expiré.
+  final VoidCallback? onRenew;
 
   static final _date = DateFormat('d MMM', 'fr_FR');
 
   @override
   Widget build(BuildContext context) {
-    final left = membership.daysLeft(DateTime.now());
+    final now = DateTime.now();
+    final status = membership.statusAt(now);
+    final left = membership.daysLeft(now);
     final total = membership.totalDays;
     final elapsed = total == 0 ? 1.0 : 1 - left / total;
     final muted = AppColors.cloud.withValues(alpha: 0.72);
 
-    final label = switch (membership.status) {
+    final label = switch (status) {
       MembershipStatus.active => 'Actif',
       MembershipStatus.expiringSoon => 'Bientôt expiré',
       MembershipStatus.expired => 'Expiré',
       MembershipStatus.suspended => 'Suspendu',
     };
     // Lime quand tout va bien, blanc pour attirer l'œil sinon.
-    final badgeColor = membership.status == MembershipStatus.active
+    final badgeColor = status == MembershipStatus.active
         ? AppColors.accent
         : AppColors.cloud;
 
@@ -153,6 +158,15 @@ class MembershipCard extends StatelessWidget {
               ),
             ],
           ),
+          if (onRenew != null && status != MembershipStatus.active) ...[
+            const SizedBox(height: AppDimens.lg),
+            EtButton.accent(
+              label: status == MembershipStatus.expired
+                  ? 'Renouveler mon abonnement'
+                  : 'Renouveler maintenant',
+              onPressed: onRenew,
+            ),
+          ],
         ],
       ),
     );

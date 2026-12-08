@@ -7,6 +7,7 @@ import '../../../../core/constants/constants.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../gyms/data/models/gym.dart';
 import '../../../gyms/presentation/providers/gyms_providers.dart';
+import '../../../home/data/models/membership.dart';
 import '../../../home/presentation/providers/home_providers.dart';
 
 /// Mon compte : profil, abonnement, enseignes, réglages, déconnexion.
@@ -117,17 +118,17 @@ class AccountScreen extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: AppDimens.md),
-            const _Group(
+            _Group(
               children: [
                 _Row(
                   icon: Icons.edit_outlined,
-                  label: 'Modifier mon profil et ma photo',
-                  soon: true,
+                  label: 'Modifier mon profil',
+                  onTap: () => context.push(RoutePaths.editProfile),
                 ),
                 _Row(
                   icon: Icons.lock_outline_rounded,
                   label: 'Changer mon mot de passe',
-                  soon: true,
+                  onTap: () => context.push(RoutePaths.changePassword),
                 ),
               ],
             ),
@@ -163,12 +164,29 @@ class AccountScreen extends ConsumerWidget {
                     label: membership.planName,
                     sub:
                         '${gym.name} · jusqu\'au ${_date.format(membership.endDate)}',
-                    trailing: const _Pill('Actif', accent: true),
+                    trailing: switch (membership.statusAt(DateTime.now())) {
+                      MembershipStatus.active => const _Pill(
+                        'Actif',
+                        accent: true,
+                      ),
+                      MembershipStatus.expiringSoon => const _Pill(
+                        'Bientôt expiré',
+                      ),
+                      MembershipStatus.expired => const _Pill('Expiré'),
+                      MembershipStatus.suspended => const _Pill('Suspendu'),
+                    },
                   ),
-                  const _Row(
+                  if (membership.statusAt(DateTime.now()) !=
+                      MembershipStatus.active)
+                    _Row(
+                      icon: Icons.autorenew_rounded,
+                      label: 'Renouveler mon abonnement',
+                      onTap: () => context.push(RoutePaths.plans),
+                    ),
+                  _Row(
                     icon: Icons.receipt_long_outlined,
                     label: 'Historique d\'achats',
-                    soon: true,
+                    onTap: () => context.push(RoutePaths.purchases),
                   ),
                 ],
               ),
