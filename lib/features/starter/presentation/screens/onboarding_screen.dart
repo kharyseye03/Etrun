@@ -178,16 +178,6 @@ class _TopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            color: AppColors.accent,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: const Icon(Icons.bolt_rounded, color: AppColors.navy),
-        ),
-        const SizedBox(width: AppDimens.lg),
         Expanded(
           child: Row(
             children: [

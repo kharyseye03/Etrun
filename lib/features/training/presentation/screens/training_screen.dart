@@ -103,7 +103,7 @@ class _Intro extends StatelessWidget {
                       color: AppColors.navyTint,
                       borderRadius: BorderRadius.circular(AppDimens.radiusSm),
                     ),
-                    child: Icon(s.icon, size: 18, color: AppColors.navy),
+                    child: Icon(s.icon, size: 18, color: AppColors.textPrimary),
                   ),
                   const SizedBox(width: AppDimens.md),
                   Text(s.text, style: AppTextStyles.cardTitle),
@@ -220,7 +220,7 @@ class _Dashboard extends StatelessWidget {
                       child: const Icon(
                         Icons.check_rounded,
                         size: 20,
-                        color: AppColors.navy,
+                        color: AppColors.accent,
                       ),
                     ),
                     const SizedBox(width: AppDimens.md),
@@ -266,12 +266,7 @@ class _Section extends StatelessWidget {
               onTap: onAction,
               child: Text(
                 action!,
-                style: AppTextStyles.button.copyWith(
-                  fontSize: 14,
-                  decoration: TextDecoration.underline,
-                  decorationColor: AppColors.accent,
-                  decorationThickness: 3,
-                ),
+                style: AppTextStyles.button.copyWith(fontSize: 14),
               ),
             ),
         ],
@@ -446,12 +441,12 @@ class _Chip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 14, color: AppColors.navy),
+          Icon(icon, size: 14, color: AppColors.textPrimary),
           const SizedBox(width: 4),
           Text(
             text,
             style: AppTextStyles.caption.copyWith(
-              color: AppColors.navy,
+              color: AppColors.textPrimary,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -518,7 +513,7 @@ class _Measurements extends StatelessWidget {
           padding: const EdgeInsets.all(AppDimens.md),
           child: Row(
             children: [
-              const Icon(Icons.flag_rounded, size: 20, color: AppColors.navy),
+              const Icon(Icons.flag_rounded, size: 20, color: AppColors.accent),
               const SizedBox(width: AppDimens.md),
               Expanded(
                 child: Column(
@@ -631,7 +626,7 @@ class _WeekRow extends StatelessWidget {
               child: Icon(
                 done ? Icons.check_rounded : Icons.fitness_center_rounded,
                 size: 20,
-                color: AppColors.navy,
+                color: AppColors.textPrimary,
               ),
             ),
             const SizedBox(width: AppDimens.md),

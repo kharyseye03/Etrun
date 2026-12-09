@@ -140,7 +140,7 @@ class _NextClassCardState extends State<NextClassCard> {
               style: AppTextStyles.caption.copyWith(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: AppColors.navy,
+                color: AppColors.accent,
               ),
             ),
           ),

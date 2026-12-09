@@ -59,7 +59,7 @@ class WeekCard extends StatelessWidget {
                             ? AppColors.surface
                             : AppColors.navyTint,
                         border: i == today && !done[i]
-                            ? Border.all(color: AppColors.navy, width: 2)
+                            ? Border.all(color: AppColors.accent, width: 2)
                             : null,
                       ),
                       child: done[i]

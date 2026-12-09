@@ -96,7 +96,7 @@ class _Step extends StatelessWidget {
                     shape: BoxShape.circle,
                     color: highlighted ? AppColors.accent : AppColors.surface,
                     border: Border.all(
-                      color: AppColors.navy,
+                      color: AppColors.accent,
                       width: highlighted ? 3 : 2,
                     ),
                   ),

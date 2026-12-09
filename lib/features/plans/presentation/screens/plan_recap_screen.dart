@@ -314,7 +314,7 @@ class _Choice extends StatelessWidget {
             color: AppColors.surface,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: selected ? AppColors.navy : AppColors.border,
+              color: selected ? AppColors.accent : AppColors.border,
               width: selected ? 2 : 1.5,
             ),
           ),
@@ -354,7 +354,7 @@ class _Choice extends StatelessWidget {
                   shape: BoxShape.circle,
                   color: selected ? AppColors.navy : Colors.transparent,
                   border: Border.all(
-                    color: selected ? AppColors.navy : AppColors.borderRaised,
+                    color: selected ? AppColors.accent : AppColors.borderRaised,
                     width: 2,
                   ),
                 ),
@@ -394,7 +394,11 @@ class _PayMark extends StatelessWidget {
       ),
       PaymentMethod.card => (
         AppColors.navyTint,
-        const Icon(Icons.credit_card_rounded, size: 20, color: AppColors.navy),
+        const Icon(
+          Icons.credit_card_rounded,
+          size: 20,
+          color: AppColors.textPrimary,
+        ),
       ),
     };
 

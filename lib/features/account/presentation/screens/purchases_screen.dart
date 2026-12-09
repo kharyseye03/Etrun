@@ -70,7 +70,7 @@ class PurchasesScreen extends ConsumerWidget {
                         child: const Icon(
                           Icons.receipt_long_outlined,
                           size: 20,
-                          color: AppColors.navy,
+                          color: AppColors.textPrimary,
                         ),
                       ),
                       const SizedBox(width: AppDimens.md),

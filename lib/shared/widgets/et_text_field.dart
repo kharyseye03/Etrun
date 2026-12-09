@@ -55,13 +55,15 @@ class _EtTextFieldState extends State<EtTextField> {
     borderSide: BorderSide(color: color, width: width),
   );
 
+  bool get _dark => Theme.of(context).brightness == Brightness.dark;
+
   Widget? get _prefix {
     final Widget? tile = widget.prefixText != null
         ? Container(
             height: 36,
             padding: const EdgeInsets.symmetric(horizontal: AppDimens.md),
             decoration: BoxDecoration(
-              color: AppColors.navy,
+              color: _dark ? AppColors.inkRaised : AppColors.navy,
               borderRadius: BorderRadius.circular(11),
             ),
             // widthFactor 1 : la pastille épouse son texte au lieu de
@@ -72,7 +74,7 @@ class _EtTextFieldState extends State<EtTextField> {
                 widget.prefixText!,
                 style: AppTextStyles.button.copyWith(
                   fontSize: 15,
-                  color: AppColors.accent,
+                  color: _dark ? AppColors.lime : AppColors.accent,
                 ),
               ),
             ),
@@ -82,10 +84,14 @@ class _EtTextFieldState extends State<EtTextField> {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: widget.iconTint,
+              color: _dark ? AppColors.inkRaised : widget.iconTint,
               borderRadius: BorderRadius.circular(11),
             ),
-            child: Icon(widget.prefixIcon, size: 18, color: AppColors.navy),
+            child: Icon(
+              widget.prefixIcon,
+              size: 18,
+              color: _dark ? AppColors.inkText : AppColors.navy,
+            ),
           )
         : null;
     if (tile == null) return null;
@@ -101,7 +107,7 @@ class _EtTextFieldState extends State<EtTextField> {
       onPressed: () => setState(() => _hidden = !_hidden),
       icon: Icon(
         _hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-        color: AppColors.textSecondary,
+        color: _dark ? AppColors.inkMuted : AppColors.textSecondary,
         size: 20,
       ),
     );
@@ -116,7 +122,7 @@ class _EtTextFieldState extends State<EtTextField> {
           widget.label,
           style: AppTextStyles.caption.copyWith(
             fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
+            color: _dark ? AppColors.inkText : AppColors.textPrimary,
           ),
         ),
         const SizedBox(height: AppDimens.xs + 2),
@@ -125,22 +131,33 @@ class _EtTextFieldState extends State<EtTextField> {
           keyboardType: widget.keyboardType,
           obscureText: _hidden,
           textInputAction: widget.textInputAction,
-          style: AppTextStyles.body,
-          cursorColor: AppColors.navy,
+          style: _dark
+              ? AppTextStyles.body.copyWith(color: AppColors.inkText)
+              : AppTextStyles.body,
+          cursorColor: _dark ? AppColors.lime : AppColors.navy,
           onChanged: (v) {
             widget.onChanged?.call(v);
           },
           decoration: InputDecoration(
             hintText: widget.hint,
+            hintStyle: _dark
+                ? AppTextStyles.body.copyWith(color: AppColors.inkMuted)
+                : null,
             filled: true,
-            fillColor: AppColors.surface,
+            fillColor: _dark ? AppColors.inkCard : AppColors.surface,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: AppDimens.md + 2,
               vertical: AppDimens.lg,
             ),
-            border: _border(AppColors.border, 1.5),
-            enabledBorder: _border(AppColors.border, 1.5),
-            focusedBorder: _border(AppColors.navy, 2),
+            border: _border(
+              _dark ? AppColors.inkRaised : AppColors.border,
+              1.5,
+            ),
+            enabledBorder: _border(
+              _dark ? AppColors.inkRaised : AppColors.border,
+              1.5,
+            ),
+            focusedBorder: _border(_dark ? AppColors.lime : AppColors.navy, 2),
             prefixIcon: _prefix,
             prefixIconConstraints: const BoxConstraints(minHeight: 36),
             suffixIcon: _suffix,

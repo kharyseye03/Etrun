@@ -16,20 +16,29 @@ class EtBackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return Pressable(
       onTap: onTap ?? () => context.pop(),
       child: Container(
         width: 44,
         height: 44,
         decoration: BoxDecoration(
-          color: filled ? AppColors.navy : AppColors.surface,
+          color: dark
+              ? AppColors.inkCard
+              : filled
+              ? AppColors.navy
+              : AppColors.surface,
           shape: BoxShape.circle,
-          border: filled ? null : Border.all(color: AppColors.border),
+          border: filled || dark ? null : Border.all(color: AppColors.border),
         ),
         child: Icon(
           Icons.arrow_back_rounded,
           size: 20,
-          color: filled ? AppColors.accent : AppColors.textPrimary,
+          color: dark
+              ? AppColors.lime
+              : filled
+              ? AppColors.accent
+              : AppColors.textPrimary,
         ),
       ),
     );

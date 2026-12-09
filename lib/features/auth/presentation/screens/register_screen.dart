@@ -27,6 +27,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   Widget build(BuildContext context) {
     return AuthScaffold(
       showLogo: true,
+      dark: true,
       title: 'Créons votre',
       emphasis: 'compte.',
       subtitle: 'Un seul compte pour toutes tes salles.',
@@ -87,7 +88,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 'Les deux mots de passe ne correspondent pas.',
                 style: AppTextStyles.caption.copyWith(
                   fontSize: 12,
-                  color: AppColors.error,
+                  color: AppColors.inkError,
                 ),
               ),
             ],
@@ -111,7 +112,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
             children: [
               Text(
                 'Déjà membre ? ',
-                style: AppTextStyles.caption.copyWith(fontSize: 14),
+                style: AppTextStyles.caption.copyWith(
+                  fontSize: 14,
+                  color: AppColors.inkMuted,
+                ),
               ),
               Pressable(
                 onTap: () => context.pushReplacement(RoutePaths.login),
@@ -120,10 +124,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   style: AppTextStyles.caption.copyWith(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
-                    decoration: TextDecoration.underline,
-                    decorationColor: AppColors.accent,
-                    decorationThickness: 3,
+                    color: AppColors.lime,
                   ),
                 ),
               ),
@@ -162,7 +163,7 @@ class _PasswordStrength extends StatelessWidget {
               duration: const Duration(milliseconds: 250),
               height: 6,
               decoration: BoxDecoration(
-                color: i < score ? AppColors.navy : AppColors.border,
+                color: i < score ? AppColors.lime : AppColors.inkRaised,
                 borderRadius: BorderRadius.circular(3),
               ),
             ),
@@ -174,7 +175,7 @@ class _PasswordStrength extends StatelessWidget {
           style: AppTextStyles.caption.copyWith(
             fontSize: 12,
             fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
+            color: AppColors.inkText,
           ),
         ),
       ],

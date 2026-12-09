@@ -362,7 +362,7 @@ class _DayStrip extends StatelessWidget {
                   color: on ? AppColors.navy : AppColors.surface,
                   borderRadius: BorderRadius.circular(18),
                   border: Border.all(
-                    color: on ? AppColors.navy : AppColors.border,
+                    color: on ? AppColors.accent : AppColors.border,
                     width: 1.5,
                   ),
                 ),
@@ -509,14 +509,22 @@ class _Status extends StatelessWidget {
         AppColors.surfaceSunken,
         AppColors.textSecondary,
       ),
-      _ when waitlisted => ('En attente', AppColors.navyTint, AppColors.navy),
+      _ when waitlisted => (
+        'En attente',
+        AppColors.navyTint,
+        AppColors.textPrimary,
+      ),
       _ when course.isFull => ('Complet', AppColors.errorBg, AppColors.error),
       _ when course.spotsLeft <= 3 => (
         '${course.spotsLeft} place${course.spotsLeft > 1 ? 's' : ''}',
         AppColors.warningBg,
         AppColors.warning,
       ),
-      _ => ('${course.spotsLeft} places', AppColors.navyTint, AppColors.navy),
+      _ => (
+        '${course.spotsLeft} places',
+        AppColors.navyTint,
+        AppColors.textPrimary,
+      ),
     };
 
     return Container(

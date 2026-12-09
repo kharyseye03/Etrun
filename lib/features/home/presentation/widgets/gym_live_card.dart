@@ -170,7 +170,7 @@ class _GymLiveCardState extends State<GymLiveCard> {
               const Icon(
                 Icons.schedule_rounded,
                 size: 16,
-                color: AppColors.navy,
+                color: AppColors.textPrimary,
               ),
               const SizedBox(width: AppDimens.sm),
               Text(
@@ -214,7 +214,9 @@ class _Bar extends StatelessWidget {
               ? AppColors.navyTint
               : AppColors.navy,
           borderRadius: BorderRadius.circular(4),
-          border: current ? Border.all(color: AppColors.navy, width: 2) : null,
+          border: current
+              ? Border.all(color: AppColors.accent, width: 2)
+              : null,
         ),
       ),
     );

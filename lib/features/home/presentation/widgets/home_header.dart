@@ -111,7 +111,7 @@ class HomeHeader extends StatelessWidget {
                       const Icon(
                         Icons.place_outlined,
                         size: 15,
-                        color: AppColors.navy,
+                        color: AppColors.textPrimary,
                       ),
                       const SizedBox(width: 4),
                       Flexible(
@@ -129,7 +129,7 @@ class HomeHeader extends StatelessWidget {
                       const Icon(
                         Icons.keyboard_arrow_down_rounded,
                         size: 18,
-                        color: AppColors.navy,
+                        color: AppColors.textPrimary,
                       ),
                     ],
                   ),

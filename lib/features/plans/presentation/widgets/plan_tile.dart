@@ -66,7 +66,7 @@ class PlanTile extends StatelessWidget {
                 color: selected ? AppColors.navy : AppColors.surface,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: selected ? AppColors.navy : AppColors.border,
+                  color: selected ? AppColors.accent : AppColors.border,
                   width: 1.5,
                 ),
               ),

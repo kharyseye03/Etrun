@@ -57,7 +57,14 @@ class EtButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Sur fond sombre, le bouton principal passe en lime : seul aplat vif.
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final (background, foreground, borderColor) = switch (variant) {
+      EtButtonVariant.primary when dark => (
+        AppColors.lime,
+        AppColors.ink,
+        Colors.transparent,
+      ),
       EtButtonVariant.primary => (
         AppColors.primary,
         AppColors.onPrimary,
@@ -70,7 +77,7 @@ class EtButton extends StatelessWidget {
       ),
       EtButtonVariant.ghost => (
         Colors.transparent,
-        AppColors.textSecondary,
+        dark ? AppColors.inkMuted : AppColors.textSecondary,
         Colors.transparent,
       ),
       EtButtonVariant.accent => (
@@ -108,14 +115,14 @@ class EtButton extends StatelessWidget {
                     Container(
                       width: 44,
                       height: 44,
-                      decoration: const BoxDecoration(
-                        color: AppColors.accent,
+                      decoration: BoxDecoration(
+                        color: dark ? AppColors.ink : AppColors.accent,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.arrow_forward_rounded,
                         size: 20,
-                        color: AppColors.onAccent,
+                        color: dark ? AppColors.lime : AppColors.onAccent,
                       ),
                     ),
                   ],

@@ -78,7 +78,7 @@ class _AccessCard extends ConsumerWidget {
           Container(
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
-              color: AppColors.surface,
+              color: AppColors.cloud,
               borderRadius: BorderRadius.circular(32),
               boxShadow: [
                 BoxShadow(
@@ -92,7 +92,7 @@ class _AccessCard extends ConsumerWidget {
               data: pass.qrData,
               size: 200,
               padding: EdgeInsets.zero,
-              backgroundColor: AppColors.surface,
+              backgroundColor: AppColors.cloud,
               eyeStyle: const QrEyeStyle(
                 eyeShape: QrEyeShape.square,
                 color: AppColors.navy,

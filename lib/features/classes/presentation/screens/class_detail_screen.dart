@@ -244,7 +244,7 @@ class ClassDetailScreen extends ConsumerWidget {
                     value: taken / c.capacity,
                     minHeight: 8,
                     backgroundColor: AppColors.navyTint,
-                    color: AppColors.navy,
+                    color: AppColors.accent,
                   ),
                 ),
                 const SizedBox(height: AppDimens.xl),
@@ -306,7 +306,7 @@ class _Fact extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 18, color: AppColors.navy),
+          Icon(icon, size: 18, color: AppColors.textSecondary),
           const SizedBox(height: AppDimens.sm),
           Text(label, style: AppTextStyles.caption.copyWith(fontSize: 12)),
           const SizedBox(height: 2),
