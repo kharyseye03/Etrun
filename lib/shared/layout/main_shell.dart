@@ -1,15 +1,16 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/constants/constants.dart';
+import '../../features/access_card/presentation/widgets/access_card_sheet.dart';
 
-/// Squelette des écrans connectés : contenu + barre du bas flottante.
+/// Squelette des écrans connectés : contenu + barre flottante navy.
 ///
 /// Chaque onglet garde sa propre pile de navigation (StatefulShellRoute),
 /// on retrouve donc l'écran où on l'avait laissé en revenant dessus.
+/// Le rond QR surélevé n'est pas un onglet : il ouvre la carte d'accès
+/// par-dessus l'onglet courant.
 class MainShell extends StatelessWidget {
   const MainShell({super.key, required this.shell});
 
@@ -23,11 +24,6 @@ class MainShell extends StatelessWidget {
       label: 'Planning',
     ),
     (
-      icon: Icons.qr_code_2_rounded,
-      active: Icons.qr_code_2_rounded,
-      label: 'Ma carte',
-    ),
-    (
       icon: Icons.fitness_center_outlined,
       active: Icons.fitness_center_rounded,
       label: 'Entraînement',
@@ -39,8 +35,10 @@ class MainShell extends StatelessWidget {
     ),
   ];
 
-  /// Index de l'onglet central « Ma carte », mis en avant.
-  static const _cardIndex = 2;
+  static const _barHeight = 58.0;
+
+  /// Hauteur dont le rond QR dépasse au-dessus de la barre.
+  static const _raise = 26.0;
 
   void _go(int index) {
     if (index == shell.currentIndex) return;
@@ -50,49 +48,71 @@ class MainShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final inset = MediaQuery.paddingOf(context).bottom;
+    // Décollée du bas : au-dessus de la barre système s'il y en a une.
+    final lift = inset > 0 ? inset : 16.0;
+
+    Widget tab(int i) => Expanded(
+      child: _NavTab(
+        icon: _tabs[i].icon,
+        activeIcon: _tabs[i].active,
+        label: _tabs[i].label,
+        selected: shell.currentIndex == i,
+        onTap: () => _go(i),
+      ),
+    );
 
     return Scaffold(
+      // Le contenu défile sous la barre et se voit autour d'elle.
       extendBody: true,
       body: shell,
+      // La zone au-dessus de la barre est vide sauf le rond : les touches
+      // à côté passent au contenu.
       bottomNavigationBar: Padding(
-        padding: EdgeInsets.fromLTRB(
-          AppDimens.lg,
-          0,
-          AppDimens.lg,
-          bottomInset > 0 ? bottomInset : AppDimens.lg,
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(AppDimens.radiusLg),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-            child: Container(
-              height: 72,
-              decoration: BoxDecoration(
-                color: AppColors.surface.withValues(alpha: 0.72),
-                borderRadius: BorderRadius.circular(AppDimens.radiusLg),
-                border: Border.all(color: AppColors.border),
+        padding: EdgeInsets.fromLTRB(16, 0, 16, lift),
+        child: SizedBox(
+          height: _raise + _barHeight,
+          child: Stack(
+            children: [
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: _barHeight,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  decoration: BoxDecoration(
+                    color: AppColors.navy,
+                    borderRadius: BorderRadius.circular(_barHeight / 2),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.navy.withValues(alpha: 0.28),
+                        blurRadius: 24,
+                        offset: const Offset(0, 10),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    children: [
+                      tab(0),
+                      tab(1),
+                      const Expanded(child: SizedBox()),
+                      tab(2),
+                      tab(3),
+                    ],
+                  ),
+                ),
               ),
-              child: Row(
-                children: [
-                  for (var i = 0; i < _tabs.length; i++)
-                    Expanded(
-                      child: i == _cardIndex
-                          ? _CardTab(
-                              selected: shell.currentIndex == i,
-                              onTap: () => _go(i),
-                            )
-                          : _NavTab(
-                              icon: _tabs[i].icon,
-                              activeIcon: _tabs[i].active,
-                              label: _tabs[i].label,
-                              selected: shell.currentIndex == i,
-                              onTap: () => _go(i),
-                            ),
-                    ),
-                ],
+              Align(
+                alignment: Alignment.topCenter,
+                child: _QrButton(
+                  onTap: () {
+                    HapticFeedback.mediumImpact();
+                    showAccessCardSheet(context);
+                  },
+                ),
               ),
-            ),
+            ],
           ),
         ),
       ),
@@ -117,88 +137,86 @@ class _NavTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? AppColors.textPrimary : AppColors.textHint;
+    // Icône active en blanc : le point lime suffit à la signaler.
+    final color = selected
+        ? AppColors.cloud
+        : AppColors.cloud.withValues(alpha: 0.5);
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 220),
-            transitionBuilder: (child, anim) =>
-                ScaleTransition(scale: anim, child: child),
-            child: Icon(
-              selected ? activeIcon : icon,
-              key: ValueKey(selected),
-              color: color,
-              size: 24,
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 220),
+              transitionBuilder: (child, anim) =>
+                  ScaleTransition(scale: anim, child: child),
+              child: Icon(
+                selected ? activeIcon : icon,
+                key: ValueKey(selected),
+                color: color,
+                size: 25,
+              ),
             ),
-          ),
-          const SizedBox(height: 4),
-          AnimatedDefaultTextStyle(
-            duration: const Duration(milliseconds: 220),
-            style: AppTextStyles.badge.copyWith(
-              color: color,
-              letterSpacing: 0,
-              fontSize: 10.5,
+            const SizedBox(height: 5),
+            // Témoin d'onglet actif : un petit point lime.
+            AnimatedScale(
+              scale: selected ? 1 : 0,
+              duration: const Duration(milliseconds: 260),
+              curve: Curves.easeOutBack,
+              child: Container(
+                width: 5,
+                height: 5,
+                decoration: const BoxDecoration(
+                  color: AppColors.accent,
+                  shape: BoxShape.circle,
+                ),
+              ),
             ),
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.fade,
-              softWrap: false,
-            ),
-          ),
-          const SizedBox(height: 4),
-          // Témoin d'onglet actif : un point vert qui s'allonge.
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 260),
-            curve: Curves.easeOutBack,
-            width: selected ? 16 : 0,
-            height: 3,
-            decoration: BoxDecoration(
-              color: AppColors.primaryText,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 }
 
-/// Onglet central : bouton rond vert, accès direct au Pass QR.
-class _CardTab extends StatelessWidget {
-  const _CardTab({required this.selected, required this.onTap});
+/// Rond navy surélevé, liseré blanc, icône lime : ouvre la carte d'accès.
+class _QrButton extends StatelessWidget {
+  const _QrButton({required this.onTap});
 
-  final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: Center(
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 260),
-          curve: Curves.easeOutBack,
-          width: selected ? 56 : 50,
-          height: selected ? 56 : 50,
+    return Semantics(
+      button: true,
+      label: 'Afficher ma carte d\'accès',
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          width: 70,
+          height: 70,
           decoration: BoxDecoration(
-            color: AppColors.primary,
+            color: AppColors.navy,
             shape: BoxShape.circle,
-            border: Border.all(
-              color: AppColors.background,
-              width: selected ? 3 : 0,
-            ),
+            border: Border.all(color: AppColors.surface, width: 5),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.navy.withValues(alpha: 0.22),
+                blurRadius: 20,
+                offset: const Offset(0, 8),
+              ),
+            ],
           ),
           child: const Icon(
-            Icons.qr_code_2_rounded,
-            color: AppColors.onPrimary,
-            size: 26,
+            Icons.qr_code_scanner_rounded,
+            size: 28,
+            color: AppColors.accent,
           ),
         ),
       ),

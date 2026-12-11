@@ -5,21 +5,25 @@ import 'app_colors.dart';
 
 /// Échelle typographique de la charte.
 ///
-/// Geist pour le texte, Geist Mono pour tout ce qui se compte :
-/// chronos, séries, montants, dates d'expiration.
+/// Archivo partout. Ce qui se compte (chronos, séries, montants, dates)
+/// garde des chiffres de largeur fixe pour ne pas trembler.
+///
+/// shortcut: police chargée en ligne par google_fonts, en largeur normale ;
+/// la version « Expanded » des titres demande d'embarquer le fichier
+/// variable d'Archivo dans assets/ (à faire avant la sortie, aussi pour
+/// l'usage hors ligne).
 abstract final class AppTextStyles {
   static const _tabular = [FontFeature.tabularFigures()];
 
-  static TextStyle get _sans => GoogleFonts.geist(color: AppColors.textPrimary);
-  static TextStyle get _mono => GoogleFonts.geistMono(
-    color: AppColors.textPrimary,
-    fontFeatures: _tabular,
-  );
+  static TextStyle get _sans =>
+      GoogleFonts.archivo(color: AppColors.textPrimary);
+  static TextStyle get _mono =>
+      GoogleFonts.archivo(color: AppColors.textPrimary, fontFeatures: _tabular);
 
   /// Chronomètre, score — 40 pt.
   static TextStyle get display => _mono.copyWith(
     fontSize: 40,
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w800,
     height: 1.05,
     letterSpacing: -1.5,
   );
@@ -27,7 +31,7 @@ abstract final class AppTextStyles {
   /// Titre principal d'écran — 28 pt.
   static TextStyle get headline => _sans.copyWith(
     fontSize: 28,
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w800,
     height: 1.1,
     letterSpacing: -0.8,
   );

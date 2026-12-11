@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/constants.dart';
 import '../../../../core/router/app_router.dart';
+import '../../../../shared/widgets/widgets.dart';
 
-/// Lancement : le logo s'allume, une onde part, puis le nom s'écrit.
+/// Lancement : les deux barres blanches du symbole glissent, la barre
+/// lime claque au milieu, puis le slogan apparaît.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -13,105 +16,83 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
-  static const _word = 'ETRUN';
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
+  late final _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1300),
+  );
+
+  // Barre du haut, puis du bas, puis celle du milieu qui claque.
+  late final _top = CurvedAnimation(
+    parent: _controller,
+    curve: const Interval(0, 0.5, curve: Curves.easeOutCubic),
+  );
+  late final _bottom = CurvedAnimation(
+    parent: _controller,
+    curve: const Interval(0.15, 0.65, curve: Curves.easeOutCubic),
+  );
+  late final _middle = CurvedAnimation(
+    parent: _controller,
+    curve: const Interval(0.55, 1, curve: Curves.easeOutBack),
+  );
 
   @override
   void initState() {
     super.initState();
     // Plus tard : vérifier ici la session enregistrée pour aller
     // directement à l'Accueil.
-    Future.delayed(const Duration(milliseconds: 2400), () {
-      if (mounted) context.go(RoutePaths.welcome);
+    // Le compte à rebours ne part qu'une fois le symbole assemblé, pour
+    // qu'on ait le temps de le voir même si le premier affichage traîne.
+    _controller.forward().whenComplete(() {
+      Future.delayed(const Duration(milliseconds: 1700), () {
+        if (mounted) context.go(RoutePaths.welcome);
+      });
     });
   }
 
   @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: AppColors.ink,
+        body: Stack(
           children: [
-            SizedBox.square(
-              dimension: 160,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  // Deux ondes qui partent du logo, l'une après l'autre.
-                  for (final delay in [500, 850])
-                    Container(
-                          width: 72,
-                          height: 72,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(22),
-                            border: Border.all(
-                              color: AppColors.primary,
-                              width: 1.5,
-                            ),
-                          ),
-                        )
-                        .animate(delay: delay.ms)
-                        .scaleXY(
-                          end: 2.2,
-                          duration: 1100.ms,
-                          curve: Curves.easeOut,
-                        )
-                        .fadeOut(duration: 1100.ms, curve: Curves.easeIn),
-                  Container(
-                        width: 72,
-                        height: 72,
-                        decoration: BoxDecoration(
-                          color: AppColors.primary,
-                          borderRadius: BorderRadius.circular(22),
-                        ),
-                        child: const Icon(
-                          Icons.bolt_rounded,
-                          color: AppColors.onPrimary,
-                          size: 44,
-                        ),
-                      )
-                      .animate()
-                      .scaleXY(
-                        begin: 0.3,
-                        duration: 700.ms,
-                        curve: Curves.elasticOut,
-                      )
-                      .fadeIn(duration: 200.ms)
-                      .then(delay: 150.ms)
-                      .shimmer(
-                        duration: 900.ms,
-                        color: Colors.white.withValues(alpha: 0.6),
-                      ),
-                ],
+            Center(
+              child: AnimatedBuilder(
+                animation: _controller,
+                builder: (context, _) => EtrunMark(
+                  height: 56,
+                  color: AppColors.inkText,
+                  accentColor: AppColors.lime,
+                  entry: [_top.value, _middle.value, _bottom.value],
+                ),
               ),
             ),
-            const SizedBox(height: AppDimens.lg),
-            // Le nom s'écrit lettre par lettre.
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (final (i, letter) in _word.split('').indexed)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: MediaQuery.paddingOf(context).bottom + AppDimens.xl,
+              child:
                   Text(
-                        letter,
-                        style: AppTextStyles.headline.copyWith(
-                          fontSize: 30,
-                          letterSpacing: 6,
+                        'TA SALLE. DANS TA POCHE.',
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.badge.copyWith(
+                          color: AppColors.inkMuted,
+                          letterSpacing: 2.5,
                         ),
                       )
-                      .animate(delay: (700 + 70 * i).ms)
-                      .fadeIn(duration: 300.ms)
-                      .slideY(begin: 0.5, curve: Curves.easeOutCubic),
-              ],
+                      .animate(delay: 1400.ms)
+                      .fadeIn(duration: 600.ms)
+                      .slideY(begin: 0.4, curve: Curves.easeOutCubic),
             ),
-            const SizedBox(height: AppDimens.sm),
-            Text(
-              'TA SALLE. DANS TA POCHE.',
-              style: AppTextStyles.badge.copyWith(
-                color: AppColors.textHint,
-                letterSpacing: 2.5,
-              ),
-            ).animate(delay: 1200.ms).fadeIn(duration: 500.ms),
           ],
         ),
       ),

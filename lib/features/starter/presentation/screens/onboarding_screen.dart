@@ -110,8 +110,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      Color(0x00102C40),
-                      Color(0xE6102C40),
+                      Color(0x001F3B53),
+                      Color(0xE61F3B53),
                       AppColors.navy,
                     ],
                     stops: [0.45, 0.72, 1],
@@ -178,16 +178,6 @@ class _TopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            color: AppColors.accent,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: const Icon(Icons.bolt_rounded, color: AppColors.navy),
-        ),
-        const SizedBox(width: AppDimens.lg),
         Expanded(
           child: Row(
             children: [

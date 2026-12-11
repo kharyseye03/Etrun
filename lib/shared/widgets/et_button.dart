@@ -14,6 +14,7 @@ class EtButton extends StatelessWidget {
     this.icon,
     this.variant = EtButtonVariant.primary,
     this.expand = true,
+    this.trailingArrow = false,
   });
 
   const EtButton.secondary({
@@ -22,7 +23,8 @@ class EtButton extends StatelessWidget {
     this.onPressed,
     this.icon,
     this.expand = true,
-  }) : variant = EtButtonVariant.secondary;
+  }) : variant = EtButtonVariant.secondary,
+       trailingArrow = false;
 
   const EtButton.ghost({
     super.key,
@@ -30,7 +32,8 @@ class EtButton extends StatelessWidget {
     this.onPressed,
     this.icon,
     this.expand = false,
-  }) : variant = EtButtonVariant.ghost;
+  }) : variant = EtButtonVariant.ghost,
+       trailingArrow = false;
 
   /// Bouton lime, pour les écrans navy ou photo.
   const EtButton.accent({
@@ -39,9 +42,14 @@ class EtButton extends StatelessWidget {
     this.onPressed,
     this.icon,
     this.expand = true,
-  }) : variant = EtButtonVariant.accent;
+  }) : variant = EtButtonVariant.accent,
+       trailingArrow = false;
 
   final String label;
+
+  /// Libellé à gauche et pastille lime avec une flèche à droite, comme le
+  /// bouton glissable de l'onboarding.
+  final bool trailingArrow;
   final VoidCallback? onPressed;
   final IconData? icon;
   final EtButtonVariant variant;
@@ -49,7 +57,14 @@ class EtButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Sur fond sombre, le bouton principal passe en lime : seul aplat vif.
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final (background, foreground, borderColor) = switch (variant) {
+      EtButtonVariant.primary when dark => (
+        AppColors.lime,
+        AppColors.ink,
+        Colors.transparent,
+      ),
       EtButtonVariant.primary => (
         AppColors.primary,
         AppColors.onPrimary,
@@ -62,7 +77,7 @@ class EtButton extends StatelessWidget {
       ),
       EtButtonVariant.ghost => (
         Colors.transparent,
-        AppColors.textSecondary,
+        dark ? AppColors.inkMuted : AppColors.textSecondary,
         Colors.transparent,
       ),
       EtButtonVariant.accent => (
@@ -80,26 +95,52 @@ class EtButton extends StatelessWidget {
         child: Container(
           height: AppDimens.buttonHeight,
           width: expand ? double.infinity : null,
-          padding: const EdgeInsets.symmetric(horizontal: AppDimens.xl),
+          padding: trailingArrow
+              ? const EdgeInsets.only(left: AppDimens.xl, right: 6)
+              : const EdgeInsets.symmetric(horizontal: AppDimens.xl),
           decoration: BoxDecoration(
             color: background,
             borderRadius: BorderRadius.circular(AppDimens.radiusPill),
             border: Border.all(color: borderColor),
           ),
-          child: Row(
-            mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (icon != null) ...[
-                Icon(icon, size: 20, color: foreground),
-                const SizedBox(width: AppDimens.sm),
-              ],
-              Text(
-                label,
-                style: AppTextStyles.button.copyWith(color: foreground),
-              ),
-            ],
-          ),
+          child: trailingArrow
+              ? Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        label,
+                        style: AppTextStyles.button.copyWith(color: foreground),
+                      ),
+                    ),
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: dark ? AppColors.ink : AppColors.accent,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.arrow_forward_rounded,
+                        size: 20,
+                        color: dark ? AppColors.lime : AppColors.onAccent,
+                      ),
+                    ),
+                  ],
+                )
+              : Row(
+                  mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (icon != null) ...[
+                      Icon(icon, size: 20, color: foreground),
+                      const SizedBox(width: AppDimens.sm),
+                    ],
+                    Text(
+                      label,
+                      style: AppTextStyles.button.copyWith(color: foreground),
+                    ),
+                  ],
+                ),
         ),
       ),
     );

@@ -72,14 +72,14 @@ class OptionCard extends StatelessWidget {
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(AppDimens.radiusMd),
           border: Border.all(
-            color: selected ? AppColors.navy : AppColors.border,
+            color: selected ? AppColors.accent : AppColors.border,
             width: selected ? 1.5 : 1,
           ),
         ),
         child: Row(
           children: [
             if (icon != null) ...[
-              Icon(icon, color: AppColors.navy),
+              Icon(icon, color: AppColors.textPrimary),
               const SizedBox(width: AppDimens.md),
             ],
             Expanded(
@@ -103,7 +103,7 @@ class OptionCard extends StatelessWidget {
                 color: selected ? AppColors.navy : Colors.transparent,
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: selected ? AppColors.navy : AppColors.borderRaised,
+                  color: selected ? AppColors.accent : AppColors.borderRaised,
                 ),
               ),
               child: selected

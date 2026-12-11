@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 
@@ -24,9 +25,14 @@ class _PreparingScreenState extends State<PreparingScreen> {
   /// Passe à vrai à mi-parcours pour faire évoluer le message.
   bool _almostReady = false;
 
+  /// shortcut: reste sur l'écran pour juger l'animation, sans passer à
+  /// l'Accueil. Repasser à `false` une fois validée.
+  static const _review = false;
+
   @override
   void initState() {
     super.initState();
+    if (_review) return;
     _timers.add(
       Timer(const Duration(milliseconds: 1300), () {
         if (mounted) setState(() => _almostReady = true);
@@ -55,12 +61,7 @@ class _PreparingScreenState extends State<PreparingScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Lottie.asset(
-                'assets/anim/preparing.json',
-                width: 220,
-                height: 220,
-                fit: BoxFit.contain,
-              ),
+              const _Runner(size: 220),
               const SizedBox(height: AppDimens.lg),
               Text(
                 'On prépare ton espace',
@@ -74,6 +75,71 @@ class _PreparingScreenState extends State<PreparingScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+const _anim = 'assets/anim/preparing.json';
+
+/// Le coureur (lime dans le fichier) recoloré en navy, posé sur un halo
+/// lime qui respire et des ondes lime qui partent comme une impulsion.
+class _Runner extends StatelessWidget {
+  const _Runner({required this.size});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.square(
+      dimension: size,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          for (final delay in [0, 900])
+            Container(
+                  width: size * 0.7,
+                  height: size * 0.7,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: AppColors.accent, width: 3),
+                  ),
+                )
+                .animate(delay: delay.ms, onPlay: (c) => c.repeat())
+                .scale(
+                  begin: const Offset(0.7, 0.7),
+                  end: const Offset(1.4, 1.4),
+                  duration: 1800.ms,
+                  curve: Curves.easeOutCubic,
+                )
+                .fadeOut(duration: 1800.ms),
+          Container(
+                width: size * 0.72,
+                height: size * 0.72,
+                decoration: const BoxDecoration(
+                  color: AppColors.accentTint,
+                  shape: BoxShape.circle,
+                ),
+              )
+              .animate(onPlay: (c) => c.repeat(reverse: true))
+              .scale(
+                begin: const Offset(0.92, 0.92),
+                end: const Offset(1.04, 1.04),
+                duration: 900.ms,
+                curve: Curves.easeInOut,
+              ),
+          Lottie.asset(
+            _anim,
+            width: size * 0.62,
+            height: size * 0.62,
+            fit: BoxFit.contain,
+            delegates: LottieDelegates(
+              values: [
+                ValueDelegate.color(const ['**'], value: AppColors.navy),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

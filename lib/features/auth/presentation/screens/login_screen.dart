@@ -29,6 +29,7 @@ class LoginScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return AuthScaffold(
+      dark: true,
       title: 'Bon retour',
       subtitle: 'Connecte-toi pour retrouver ta salle.',
       fields: [
@@ -52,7 +53,8 @@ class LoginScreen extends ConsumerWidget {
             child: Text(
               'Mot de passe oublié ?',
               style: AppTextStyles.caption.copyWith(
-                color: AppColors.primaryText,
+                fontWeight: FontWeight.w600,
+                color: AppColors.lime,
               ),
             ),
           ),
